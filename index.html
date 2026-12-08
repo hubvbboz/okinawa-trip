@@ -188,6 +188,7 @@ h2{font-size:1.375rem;line-height:1.25;letter-spacing:-.01em;font-weight:500;col
 .leg-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:9999px;border:1.5px solid var(--sea);background:var(--sea-tint);color:var(--sea);font-weight:500;white-space:nowrap}
 .leg-pill.car{background:var(--ai);border-color:var(--ai);color:#fff}
 .leg-tip{flex-basis:100%;color:var(--body)}
+.leg-dir{display:inline-flex;align-items:center;min-height:32px;margin-left:auto;padding:0 2px;color:var(--ai);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
 .fare-note{margin-top:4px;font-size:.8125rem;color:var(--muted);line-height:1.5}
 
 /* Detail */
@@ -385,6 +386,11 @@ header :focus-visible{outline-color:var(--ai-3)}
 }
 .pins button{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .pins button[aria-pressed="true"]{background:var(--ink);color:#fff;transform:scale(1.15)}
+/* Flag pins: small numbered flag, pole tip marks the spot */
+.pins button{width:24px;height:22px;border-radius:5px;font-size:.8125rem;line-height:1;padding:0;box-shadow:0 1px 2px rgba(20,28,54,.25);translate:-50% calc(-100% - 8px);transform:none}
+.pins button::before{inset:-11px -10px -19px}
+.pins button::after{content:"";position:absolute;left:50%;top:calc(100% + 1.5px);width:1.5px;height:8px;background:var(--ink);translate:-50% 0;border-radius:0 0 1px 1px}
+.pins button[aria-pressed="true"]{transform:none;z-index:2}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -1000,6 +1006,14 @@ function legItem(from, to, tip) {
     extra.textContent = dist + ' · 택시 대당 약 ' + fare + ' × 2대';
   }
   text.append(pill,extra);
+  const dir = document.createElement('a');
+  dir.className = 'leg-dir';
+  dir.href = directions([from.place,to.place],road <= 0.8 ? 'walking' : 'driving');
+  dir.target = '_blank';
+  dir.rel = 'noopener';
+  dir.textContent = '길찾기 ↗';
+  dir.setAttribute('aria-label',from.name + '에서 ' + to.name + '까지 Google 길찾기');
+  text.append(dir);
   if (tip) {
     const note = document.createElement('span');
     note.className = 'leg-tip';
