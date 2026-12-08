@@ -391,6 +391,54 @@ header :focus-visible{outline-color:var(--ai-3)}
 .pins button::before{inset:-11px -10px -19px}
 .pins button::after{content:"";position:absolute;left:50%;top:calc(100% + 1.5px);width:1.5px;height:8px;background:var(--ink);translate:-50% 0;border-radius:0 0 1px 1px}
 .pins button[aria-pressed="true"]{transform:none;z-index:2}
+/* ── Readability pass: clear hierarchy (weight + size + colour), fewer boxes, time first ── */
+:root{--body:#283047;--muted:#596178}
+body{line-height:1.6}
+b,strong{font-weight:600}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font-weight:650;letter-spacing:-.02em}
+#timeline-title{font-size:1.375rem;line-height:1.3}
+.trip-dates{font-weight:600}
+.base{font-weight:400}
+.hint,.fare-note,.key,.flight-note{color:var(--muted);font-weight:400}
+.flight-airline{font-weight:600}
+.flight-time{font-weight:600}
+.flight-label,.flight-city{font-weight:400}
+.ticket summary,.delivery summary{font-weight:600}
+.days button{font-weight:600}
+.days button span{font-weight:400}
+.days button[aria-pressed="true"]{color:var(--ai)}
+.days button[aria-pressed="true"]::after{background:var(--ai)}
+.map-view-controls button[aria-pressed="true"]{font-weight:600;color:var(--ai);border-bottom-color:var(--ai)}
+/* Stops: no box per stop; time sits above the name as the first thing you read */
+.step-card{border:0;padding:10px 12px;min-height:0;gap:1px;border-radius:10px}
+.step-card strong{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;order:1}
+.step-time{order:0;font-size:.875rem;font-weight:600;color:var(--ai-2)}
+.timeline button[aria-pressed="true"] .step-card{background:var(--ai-mist)}
+.timeline button[aria-pressed="true"] .step-time{color:var(--ai-2)}
+.timeline button[aria-pressed="true"] .step-no{background:var(--ai);outline-color:var(--ai)}
+@media (hover:hover) and (pointer:fine){.timeline button:hover .step-card{background:var(--ai-mist)}}
+.leg{padding:4px 0 6px;color:var(--muted)}
+.leg-text{padding-left:12px;gap:2px 10px}
+.leg-pill,.leg-pill.car{font-weight:600}
+.leg-text>span:not(.leg-pill):not(.leg-tip){font-weight:400}
+.leg-tip{font-size:.875rem;color:var(--body);line-height:1.55}
+/* Detail: label → title → body → checklist */
+.detail-meta{color:var(--ai-2);font-weight:600}
+.detail h3{font-weight:650;letter-spacing:-.02em}
+.detail .activity{font-size:1.0625rem;line-height:1.7;color:var(--body)}
+.detail dt{font-size:.8125rem;font-weight:600;color:var(--muted)}
+.detail dd{color:var(--ink);line-height:1.65}
+.detail .links{gap:0 20px}
+/* Long reading blocks */
+.delivery{color:var(--body)}
+.delivery p{line-height:1.75}
+.delivery p strong{font-weight:600}
+.ticket-body h3{font-weight:600}
+/* Money: the numbers are the content */
+.settle-sum b,.settle-sum .per b{font-weight:650}
+.settle-sum .per b{color:var(--ai)}
+.sheet thead th,.sheet tfoot td{font-weight:600}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
