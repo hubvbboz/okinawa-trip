@@ -1112,18 +1112,24 @@ function fitMap() {
   const points = focused.map(place => world(place,0));
   const bounds = averageBounds(points);
   center = [bounds.x,bounds.y];
-  if (mapFocus !== 'stop') {
-    // Zoomed in one step, centre on where most stops are (median), not the middle of the far-flung extremes
-    const median = values => { const v = [...values].sort((a,b) => a - b); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
-    const unique = [...new Map(points.map(p => [p[0].toFixed(5) + ',' + p[1].toFixed(5),p])).values()];
-    center = [median(unique.map(p => p[0])),median(unique.map(p => p[1]))];
-  }
   const scale = Math.min(
     (map.clientWidth - 72) / (bounds.width || 1e-6),
     (map.clientHeight - 72) / (bounds.height || 1e-6));
-  // One step closer than "fit everything": where each place is matters more than seeing every pin at once
-  const closer = mapFocus === 'stop' ? 0 : 1;
-  zoom = Math.min(18,Math.max(9,Math.floor(Math.log2(scale)) + closer));
+  const fitZoom = Math.min(18,Math.max(9,Math.floor(Math.log2(scale))));
+  zoom = fitZoom;
+  if (mapFocus !== 'stop' && fitZoom < 18) {
+    // One step closer than "fit everything": pick the centre that keeps the most places on screen,
+    // and only zoom in if most of the day's places still show
+    const unique = [...new Map(points.map(p => [p[0].toFixed(5) + ',' + p[1].toFixed(5),p])).values()];
+    const k = 2 ** (fitZoom + 1);
+    const halfW = map.clientWidth / 2 - 28, halfH = map.clientHeight / 2 - 28;
+    const visible = c => unique.filter(p => Math.abs(p[0] - c[0]) * k < halfW && Math.abs(p[1] - c[1]) * k < halfH).length;
+    const candidates = [...unique];
+    for (let i = 0; i < unique.length; i++) for (let j = i + 1; j < unique.length; j++) candidates.push([(unique[i][0] + unique[j][0]) / 2,(unique[i][1] + unique[j][1]) / 2]);
+    let best = null, bestCount = 0;
+    for (const c of candidates) { const n = visible(c); if (n > bestCount) { best = c; bestCount = n; } }
+    if (best && bestCount >= Math.ceil(unique.length * 0.6)) { center = best; zoom = fitZoom + 1; }
+  }
   drawMap();
 }
 
