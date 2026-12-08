@@ -455,6 +455,10 @@ h2{font-weight:650;letter-spacing:-.02em}
 .booking-flights h2{margin-bottom:12px}
 .settle-sum b{white-space:nowrap;font-size:clamp(1.0625rem,4.6vw,1.25rem)}
 @media(max-width:743px){.booking-flights{padding:16px}.views{margin:0 0 12px}.booking-flights .flight{padding:12px 10px}.booking-flights .flight-time{font-size:1.0625rem;gap:4px}}
+.pickup-card{margin-top:16px}
+.pickup-card .flights{grid-template-columns:minmax(0,1fr)}
+.pickup-facts{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:var(--body);font-size:.875rem;line-height:1.55}
+.pickup-facts b{font-weight:600;color:var(--ink);margin-right:6px}
 /* ── Phone: the map card sticks under the day tabs, only the map itself stays in view ── */
 @media(max-width:1127px){
   .planner>.card:first-child{position:sticky;top:var(--map-stick,0px);z-index:20;box-shadow:0 6px 12px -8px rgba(20,28,54,.25)}
@@ -673,6 +677,28 @@ h2{font-weight:650;letter-spacing:-.02em}
         </div>
       </details>
     </section>
+    <section class="card booking-flights pickup-card" aria-labelledby="pickup-title">
+      <h2 id="pickup-title">공항 픽업</h2>
+      <div class="flights">
+        <a class="flight" href="https://www.kkday.com/ko/member/order/index" target="_blank" rel="noopener">
+          <span class="flight-label">1일차 · <time datetime="2027-01-13T10:35">1/13 수 10:35</time></span>
+          <span class="flight-airline">KKday 컴포트 10인승 밴</span>
+          <span class="flight-pnr">TW279 도착 연동 · 결제 <b>89,864원</b></span>
+          <span class="flight-time">
+            <span><span class="flight-city">출발</span>나하공항</span><span aria-hidden="true">→</span>
+            <span><span class="flight-city">도착</span>텐부스 나하</span>
+          </span>
+          <span class="flight-cta">KKday 주문 조회 <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <ul class="pickup-facts">
+        <li><b>만나는 곳</b> 입국장에서 기사가 이름 피켓(GU BOHYEON)을 들고 기다려요.</li>
+        <li><b>무료 대기</b> 실제 도착 시각부터 90분이에요. 항공편이 늦어져도 맞춰 와요.</li>
+        <li><b>내리는 곳</b> てんぶす那覇(牧志 3-2-10), 국제거리 쪽 입구로 요청해 뒀어요.</li>
+        <li><b>무료 취소</b> 2027/1/11 23:59까지예요.</li>
+        <li><b>업체</b> 漫时光株式会社 · 바우처는 예약한 이메일로 와요.</li>
+      </ul>
+    </section>
     <section class="card settle" id="settle" aria-labelledby="settle-title">
       <div class="settle-head">
         <div><h2 id="settle-title">정산</h2><p class="hint">미리 결제한 내역이에요. 칸을 눌러 고치거나 줄을 추가하면 이 기기에 저장돼요.</p></div>
@@ -739,11 +765,11 @@ const days = [
   {date:'1/13 수',label:'나하 도착',
     title:'나하 도착 · 평화거리와 쓰보야',note:'10:35 나하 도착 · 포타마 점심 · 쓰보야 도자기 골목 · 16:00 체크인 · 저녁 후 돈키호테',
     walking:[1,10], transfer:[airport,baggage],
-    tips:{0:'예약한 차량으로 이동해요. 짐과 8명이 함께 타려면 9인승 점보택시·밴 예약이 편해요.',4:'가족은 쓰보야에서 숙소로 바로 걸어가요(약 480m). 짐 담당 2명은 따로 텐부스에서 캐리어를 찾아 택시로 와요.',5:'할머니가 힘드시면 택시 1대만 불러도 기본요금 수준이에요.',8:'할머니와 쉬고 싶은 가족은 여기서 먼저 숙소로 돌아가도 돼요(약 400m).'},
+    tips:{0:'예약한 KKday 10인승 밴으로 텐부스까지 가요(약 20분). 기사가 이름 피켓을 들고 입국장에서 기다려요.',4:'가족은 쓰보야에서 숙소로 바로 걸어가요(약 480m). 짐 담당 2명은 따로 텐부스에서 캐리어를 찾아 택시로 와요.',5:'할머니가 힘드시면 택시 1대만 불러도 기본요금 수준이에요.',8:'할머니와 쉬고 싶은 가족은 여기서 먼저 숙소로 돌아가도 돼요(약 400m).'},
     stops:[
       {place:airport,time:'10:35',name:'나하공항 도착',
        activity:'트리니티항공 TW279(인천 08:15 출발)로 도착해요. 입국 수속과 짐 찾기를 마치면 차량으로 텐부스 나하 방면에 가요.',
-       prep:'차량을 예약할 때 탑승객 8명과 캐리어 개수를 함께 알려 주세요.',
+       prep:'공항 픽업 예약 완료(KKday 컴포트 10인승). 실제 도착 시각부터 90분 무료 대기라 서두르지 않아도 돼요. 자세한 건 예약정보 탭에 있어요.',
        source:taxiSource},
       luggageDrop,
       {place:potama,time:'12:15쯤',name:'포타마 마키시시장점 점심',
@@ -882,13 +908,15 @@ const SETTLE_DEFAULT = [
   {date:'2026-12-02',cat:'항공',item:'왕복 항공권 8명 (트리니티 TW279 · 이스타 ZE634)',via:'트립닷컴 · 토스뱅크 체크카드',payer:'보현',cur:'KRW',amount:3747200},
   {date:'2026-12-08',cat:'항공',item:'가는 편 사전좌석 8석 (트리니티 TW279)',via:'트리니티항공 · 카드 간편결제',payer:'보현',cur:'KRW',amount:121600},
   {date:'2026-12-03',cat:'보험',item:'여행자보험',via:'카카오페이 · 토스뱅크 체크카드',payer:'보현',cur:'KRW',amount:134570},
-  {date:'2026-12-03',cat:'숙소',item:'블란시에라 나하 가이난 1405호 (2박)',via:'알리페이 · 네이버페이 간편결제',payer:'보현',cur:'KRW',amount:678448}
+  {date:'2026-12-03',cat:'숙소',item:'블란시에라 나하 가이난 1405호 (2박)',via:'알리페이 · 네이버페이 간편결제',payer:'보현',cur:'KRW',amount:678448},
+  {date:'2026-12-08',cat:'교통',item:'1일차 공항 픽업 밴 (KKday 컴포트 10인승)',via:'KKday',payer:'보현',cur:'KRW',amount:89864}
 ];
 const DEFAULT_RATE = 8.2; // 원 per 1엔, 2026-12-07 기준
 let settleRows;
 try { settleRows = JSON.parse(localStorage.getItem(SETTLE_STORE)) || null; } catch { settleRows = null; }
 if (!Array.isArray(settleRows?.rows)) settleRows = {people:8,seatAdded:true,rows:SETTLE_DEFAULT.map(r => ({...r}))};
 if (!settleRows.seatAdded) { settleRows.seatAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('사전좌석'))) settleRows.rows.splice(1,0,{...SETTLE_DEFAULT[1]}); }
+if (!settleRows.pickupAdded) { settleRows.pickupAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('공항 픽업'))) settleRows.rows.push({...SETTLE_DEFAULT[4]}); }
 for (const row of settleRows.rows) row.cur ||= 'KRW';
 settleRows.rate ||= DEFAULT_RATE;
 const won = n => Math.round(n).toLocaleString('ko-KR');
