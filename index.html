@@ -439,6 +439,20 @@ h2{font-weight:650;letter-spacing:-.02em}
 .settle-sum b,.settle-sum .per b{font-weight:650}
 .settle-sum .per b{color:var(--ai)}
 .sheet thead th,.sheet tfoot td{font-weight:600}
+/* ── View tabs: 일정 / 정보 / 예약정보 ── */
+.header-inner{grid-template-columns:1fr}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 16px;padding:4px;border-radius:12px;background:var(--ai-mist)}
+.views button{min-height:48px;border:0;border-radius:9px;background:transparent;font-size:1rem;font-weight:600;color:var(--muted)}
+.views button[aria-pressed="true"]{background:#fff;color:var(--ai);box-shadow:0 1px 2px rgba(20,28,54,.12),0 0 0 1px var(--line)}
+.view-head{margin:4px 0 16px}
+.view-head h2{font-size:1.5rem}
+.booking-flights{padding:20px}
+.booking-flights .header-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:4px 0 12px}
+.booking-flights .stay-voucher{color:var(--ai-2)}
+#info-view .delivery{margin-top:12px}
+#booking-view .settle{margin-top:16px}
+#info-view .delivery:first-of-type{margin-top:0}
+@media(max-width:743px){.booking-flights{padding:16px}.views{margin:0 0 12px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -448,10 +462,108 @@ h2{font-weight:650;letter-spacing:-.02em}
 <header>
   <div class="wrap header-inner">
     <div><h1>오키나와 가족여행</h1><p class="trip-dates">2027.01.13–15 · 가족 8명</p><p class="base">블란시에라 나하 가이난 1405호</p>
-      <div class="header-links">
-      <a class="stay-voucher" href="#settle">정산 시트 보기 <span aria-hidden="true">↓</span></a></div>
     </div>
-    <section class="flight-block" aria-label="항공편과 예약 조회" aria-describedby="flight-note">
+  </div>
+</header>
+<main class="wrap">
+  <nav class="views" aria-label="보기 전환">
+    <button type="button" data-view="plan" aria-pressed="true">일정</button>
+    <button type="button" data-view="info" aria-pressed="false">정보</button>
+    <button type="button" data-view="booking" aria-pressed="false">예약정보</button>
+  </nav>
+  <div id="plan-view">
+  <nav id="days" class="days" aria-label="여행 날짜"></nav>
+  <div class="planner">
+    <section class="card" aria-labelledby="map-title">
+      <div class="card-head">
+        <div><h2 id="map-title">동선 지도</h2><p class="hint">번호를 누르면 다음 목적지까지 확대돼요.</p></div>
+        <div class="links">
+          <a id="route-link" target="_blank" rel="noopener">구글 지도에서 동선 열기</a>
+          <a id="transfer-link" target="_blank" rel="noopener" hidden>공항 차량 동선</a>
+          <button type="button" id="walk-map" hidden>도보 구간 확대</button>
+        </div>
+      </div>
+      <div class="map-view-controls" role="group" aria-label="지도 선택">
+        <button type="button" id="schedule-toggle" aria-pressed="true" aria-controls="schedule-map">일정 지도</button>
+        <button type="button" id="google-toggle" aria-pressed="false" aria-controls="google-map">Google 장소 보기</button>
+      </div>
+      <div id="schedule-map">
+      <details class="basemap-settings">
+        <summary>Google 지도로 배경 바꾸기 (API 키 필요)</summary>
+        <form id="google-base-form">
+          <input id="google-base-key" type="password" aria-label="Google Maps API 키" placeholder="Google Maps API 키" autocomplete="off" spellcheck="false" required>
+          <button id="google-base-submit" type="submit">연결</button>
+          <label><input id="google-base-remember" type="checkbox" checked> 이 기기에 키 저장 (다음부터 자동 연결)</label>
+        </form>
+        <p><a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank" rel="noopener">Google Maps 키 발급 안내</a> · 키 없이도 기본 지도(OpenStreetMap)로 볼 수 있어요. 저장한 키는 이 브라우저에만 남아요. <button type="button" id="google-base-forget" class="text-button" hidden>저장한 키 지우기</button></p>
+        <p id="google-base-status" role="status"></p>
+      </details>
+      <div class="map" id="map" role="region" aria-label="오키나와 여행 지도">
+        <div class="tiles" id="tiles" aria-hidden="true"></div>
+        <div class="vector-base" id="vector-base" aria-hidden="true"></div>
+        <div class="google-base" id="google-base" hidden></div>
+        <canvas class="routes" id="routes" aria-hidden="true"></canvas>
+        <div class="pins" id="pins"></div>
+        <button class="stay-pin" id="stay-pin" type="button" aria-label="숙소 · 블란시에라 나하 가이난 1405호" title="블란시에라 나하 가이난 1405호">숙소</button>
+        <div class="tools" aria-label="지도 확대 및 축소">
+          <button id="zoom-in" type="button" aria-label="지도 확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button id="zoom-out" type="button" aria-label="지도 축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button id="reset-map" type="button" aria-label="전체 동선 보기" title="전체 동선 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+        <p id="map-error" class="map-error" hidden>배경지도를 불러오지 못했어요. 번호는 누를 수 있어요.</p>
+        <a class="attribution" id="gsi-attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">배경지도 · 일본 국토지리원</a>
+        <a class="attribution" id="vector-attribution" href="https://openfreemap.org" target="_blank" rel="noopener" hidden>OpenFreeMap © OpenMapTiles © OpenStreetMap</a>
+      </div>
+      <p class="key"><span>점선은 방문 순서예요.</span><a href="#detail">선택한 일정 보기 ↓</a></p>
+      </div>
+      <div id="google-map" hidden>
+        <div class="google-place-tools">
+          <select id="google-place" aria-label="Google 지도에서 볼 장소"></select>
+          <a class="google-map-link" id="google-place-link" target="_blank" rel="noopener">Google 지도에서 열기 ↗</a>
+        </div>
+        <div class="map">
+          <iframe class="google-frame" id="google-frame" title="선택한 장소의 Google 지도" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+    <section class="card side" aria-labelledby="timeline-title">
+      <h2 id="timeline-title"></h2>
+      <p class="hint" id="plan-note"></p>
+      <ol id="timeline" class="timeline" aria-label="방문 순서"></ol>
+      <p class="fare-note">구간 시간·요금은 직선거리로 계산한 추정치예요. 택시는 8명이라 보통 택시 2대(대당 4명) 기준이고, 2026년 8월 24일 오키나와 본섬 요금(기본 1.65km ¥650) 기준이에요. 실제 요금은 길·정체에 따라 달라요.</p>
+      <article class="detail" id="detail" aria-live="polite" aria-atomic="true"></article>
+    </section>
+  </div>
+  </div>
+  <div id="info-view" hidden>
+    <details class="card delivery">
+      <summary>캐리어 배송과 보관</summary>
+      <p><strong>숙소 관리처 통화 확인</strong> 1405호는 무인 숙소예요. 체크인 전 캐리어 대리 수령·보관과 체크아웃 후 객실에 짐을 두고 기사에게 넘기는 방식은 모두 불가해요.</p>
+      <p><strong>1/13 도착일</strong> 텐부스 나하 1층 야마토(09:00–19:30)에 직접 맡긴 뒤 15:40쯤 찾아 체크인해요. 공항에서 텐부스로 보내려면 안내받은 14:00 접수 마감, 16:30 이후 수령, 개당 ¥1,000을 공항 카운터에서 확인하세요. 임시 보관 요금은 텐부스에서 확인하고, 자리가 부족하면 마키시역 코인로커도 볼 수 있어요. <a href="https://www.okinawayamato.co.jp/office/173/" target="_blank" rel="noopener">텐부스 영업소</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Makishi+Station+Naha" target="_blank" rel="noopener">마키시역 지도</a></p>
+      <p><strong>1/15 귀국일</strong> 10:00 체크아웃 후 짐을 가지고 텐부스로 가요. 남부(수족관·세나가섬)를 돌고 바로 공항으로 가니, 텐부스에서 공항행 배송을 맡기는 게 편해요. 14:00 전 접수, 16:00 이후 공항 국내선 2층 야마토 수령이 가능한지 확인하세요. 안 되면 점보택시를 10:40~16:00 대절해 짐을 싣고 다녀요. <a href="https://www.okinawayamato.co.jp/office/173/" target="_blank" rel="noopener">텐부스 영업소</a> · <a href="https://www.okinawayamato.co.jp/office/2/" target="_blank" rel="noopener">나하공항 2층 카운터</a></p>
+    </details>
+    <details class="card delivery tax-free">
+      <summary>일본 면세 · 2026년 11월부터 바뀐 방식</summary>
+      <p><strong>무엇이 바뀌었나</strong> 2026년 11월 1일 구매분부터 매장에서 바로 세금을 빼 주지 않아요. 일단 소비세(10%, 식품 8%)를 포함한 가격으로 결제하고, 출국할 때 공항에서 세관 확인을 받은 뒤 매장이 등록한 수단으로 세금만큼 돌려줘요. 우리 여행(2027년 1월)은 모두 새 방식이에요.</p>
+      <p><strong>기준</strong> 한 매장에서 하루에 세금 빼고 ¥5,000 이상 산 경우 대상이에요. 예전의 일반품·소모품 구분, 소모품 밀봉 포장, 소모품 ¥50만 상한은 없어졌어요. 대신 일본 안에서 먹거나 쓴 과자·화장품 등은 환급받을 수 없어요. 구매일로부터 90일 안에 출국해야 해요.</p>
+      <p><strong>① 살 때</strong> 면세 카운터에서 <em>구매하는 사람 본인의 여권</em>을 보여 주고 세금 포함 가격으로 결제해요. 이때 환급받을 수단(결제한 카드, 앱, 공항 현금 등 매장마다 다름)을 등록해요. 매장에 따라 처리·송금 수수료가 환급액에서 빠지니 얼마 빠지는지 그 자리에서 물어보세요. 영수증과 면세 안내 종이는 버리지 말고 모아 두세요.</p>
+      <p><strong>② 가족끼리 살 때</strong> 금액 기준과 환급은 여권(구매자) 단위예요. 한 사람 여권으로 몰아서 계산하면 ¥5,000을 넘기기 쉽고, 출국 때 그 사람이 물건과 여권을 함께 챙기면 돼요. 이모의 딸(15세)처럼 미성년자 여권으로 따로 살 경우 결제 카드·환급 수단은 매장에 미리 확인하세요.</p>
+      <p><strong>③ 여행 중</strong> 면세로 산 소모품은 뜯거나 먹지 마세요. 뜯어서 쓴 건 환급 대상에서 빠져요. 공항 세관에서 실물을 보여 달라고 할 수 있으니 물건을 바로 꺼낼 수 있게 한 가방에 모아 두면 편해요.</p>
+      <p><strong>④ 1/15 나하공항 국제선</strong> 체크인하고 짐을 부치기 <em>전에</em>, 국제선 출발 로비의 면세 수속 키오스크에 구매자 본인이 여권을 올려요. 나하공항은 Visit Japan Web으로 출발 로비 전용 Wi-Fi 구역(보안검사 전)에서 온라인 수속도 돼요. 화면 결과가 초록이면 끝이고, 빨강이면 지정된 세관 검사 장소에서 산 물건을 보여 줘요. 그래서 면세품은 확인이 끝날 때까지 부치지 말고 들고 있어야 해요. 수하물을 부친 뒤에는 수속할 수 없어요.</p>
+      <div class="callout">
+        <p><strong>나하공항 키오스크 위치</strong> 국제선 터미널 <em>3층 출발 로비 체크인 카운터 구역</em>에 면세 수속 키오스크 10대가 있어요. 에스컬레이터·엘리베이터로 3층에 올라오면 안내소 쪽 홀에 있고, 빨강 결과가 나왔을 때 가는 세관 검사 장소는 그 옆(안내소 옆)이에요.</p>
+        <p><strong>순서</strong> 3층 도착 → 키오스크에서 구매자별 여권 스캔 → 초록이면 체크인·짐 부치기 / 빨강이면 옆 세관 검사 장소에서 물건 보여 주기 → 체크인 → 보안검사. 공항 현금 환급을 고른 경우 셀프 현금 환급기는 보안검사를 지난 뒤 2층에 있다는 안내가 있어요.</p>
+        <p class="hint">키오스크 대수와 3층 체크인 구역 위치는 일본경제신문 보도 기준이에요. 홀 안의 세부 위치와 2층 현금 환급기는 민간 안내 사이트 정보라 당일 공항 안내판으로 다시 확인하세요. <a href="https://www.nikkei.com/article/DGXZQOJC263JE0W6A021C2000000/" target="_blank" rel="noopener">일본경제신문 기사</a> · <a href="https://jptaxrefund.com/ja/airport/naha" target="_blank" rel="noopener">나하공항 면세 수속 안내</a></p>
+      </div>
+      <p><strong>⑤ 공항 배송 짐</strong> 텐부스에서 공항으로 배송한 캐리어 안에 면세품이 있으면, 국내선 2층에서 찾은 뒤 국제선으로 와서 키오스크 수속을 마치고 부쳐요. 16:00쯤 공항 도착 계획이면 면세 수속 시간 20~30분을 더 잡아 두세요.</p>
+      <p><strong>⑥ 환급</strong> 세관 확인이 끝나면 매장이 등록한 수단으로 돌려줘요. 카드·계좌·앱은 며칠 걸릴 수 있어요. 환급이 안 들어오면 산 매장(또는 매장이 안내한 환급 대행사)에 문의해요.</p>
+      <p><strong>챙길 것</strong> 각자 여권 · 환급받을 카드 · 면세 영수증 · 뜯지 않은 면세품. 키오스크 위치는 아래 세관 지도에서 나하공항을 골라 출발 전에 확인하세요. <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener">일본 세관 면세 안내</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/map_CHECK.htm" target="_blank" rel="noopener">키오스크·검사장 지도</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00050.html" target="_blank" rel="noopener">관광청 출국·세관 확인 안내</a></p>
+      <p class="hint">2026년 12월 3일 일본 세관·관광청 안내 기준이에요. 환급 수단과 수수료는 매장마다 달라요.</p>
+    </details>
+  </div>
+  <div id="booking-view" hidden>
+    <section class="card booking-flights flight-block" aria-labelledby="flights-title" aria-describedby="flight-note">
+      <h2 id="flights-title">항공편 · 숙소</h2>
       <div class="flights">
         <a class="flight" href="https://www.trinityairways.com/app/reservation/reservationList" target="_blank" rel="noopener">
           <span class="flight-label">가는 편 · <time datetime="2027-01-13">1/13 수</time></span>
@@ -518,71 +630,6 @@ h2{font-weight:650;letter-spacing:-.02em}
         </div>
       </details>
     </section>
-  </div>
-</header>
-<main class="wrap">
-  <nav id="days" class="days" aria-label="여행 날짜"></nav>
-  <div class="planner">
-    <section class="card" aria-labelledby="map-title">
-      <div class="card-head">
-        <div><h2 id="map-title">동선 지도</h2><p class="hint">번호를 누르면 다음 목적지까지 확대돼요.</p></div>
-        <div class="links">
-          <a id="route-link" target="_blank" rel="noopener">구글 지도에서 동선 열기</a>
-          <a id="transfer-link" target="_blank" rel="noopener" hidden>공항 차량 동선</a>
-          <button type="button" id="walk-map" hidden>도보 구간 확대</button>
-        </div>
-      </div>
-      <div class="map-view-controls" role="group" aria-label="지도 선택">
-        <button type="button" id="schedule-toggle" aria-pressed="true" aria-controls="schedule-map">일정 지도</button>
-        <button type="button" id="google-toggle" aria-pressed="false" aria-controls="google-map">Google 장소 보기</button>
-      </div>
-      <div id="schedule-map">
-      <details class="basemap-settings">
-        <summary>Google 지도로 배경 바꾸기 (API 키 필요)</summary>
-        <form id="google-base-form">
-          <input id="google-base-key" type="password" aria-label="Google Maps API 키" placeholder="Google Maps API 키" autocomplete="off" spellcheck="false" required>
-          <button id="google-base-submit" type="submit">연결</button>
-          <label><input id="google-base-remember" type="checkbox" checked> 이 기기에 키 저장 (다음부터 자동 연결)</label>
-        </form>
-        <p><a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank" rel="noopener">Google Maps 키 발급 안내</a> · 키 없이도 기본 지도(OpenStreetMap)로 볼 수 있어요. 저장한 키는 이 브라우저에만 남아요. <button type="button" id="google-base-forget" class="text-button" hidden>저장한 키 지우기</button></p>
-        <p id="google-base-status" role="status"></p>
-      </details>
-      <div class="map" id="map" role="region" aria-label="오키나와 여행 지도">
-        <div class="tiles" id="tiles" aria-hidden="true"></div>
-        <div class="vector-base" id="vector-base" aria-hidden="true"></div>
-        <div class="google-base" id="google-base" hidden></div>
-        <canvas class="routes" id="routes" aria-hidden="true"></canvas>
-        <div class="pins" id="pins"></div>
-        <button class="stay-pin" id="stay-pin" type="button" aria-label="숙소 · 블란시에라 나하 가이난 1405호" title="블란시에라 나하 가이난 1405호">숙소</button>
-        <div class="tools" aria-label="지도 확대 및 축소">
-          <button id="zoom-in" type="button" aria-label="지도 확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button id="zoom-out" type="button" aria-label="지도 축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-          <button id="reset-map" type="button" aria-label="전체 동선 보기" title="전체 동선 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        </div>
-        <p id="map-error" class="map-error" hidden>배경지도를 불러오지 못했어요. 번호는 누를 수 있어요.</p>
-        <a class="attribution" id="gsi-attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">배경지도 · 일본 국토지리원</a>
-        <a class="attribution" id="vector-attribution" href="https://openfreemap.org" target="_blank" rel="noopener" hidden>OpenFreeMap © OpenMapTiles © OpenStreetMap</a>
-      </div>
-      <p class="key"><span>점선은 방문 순서예요.</span><a href="#detail">선택한 일정 보기 ↓</a></p>
-      </div>
-      <div id="google-map" hidden>
-        <div class="google-place-tools">
-          <select id="google-place" aria-label="Google 지도에서 볼 장소"></select>
-          <a class="google-map-link" id="google-place-link" target="_blank" rel="noopener">Google 지도에서 열기 ↗</a>
-        </div>
-        <div class="map">
-          <iframe class="google-frame" id="google-frame" title="선택한 장소의 Google 지도" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-    <section class="card side" aria-labelledby="timeline-title">
-      <h2 id="timeline-title"></h2>
-      <p class="hint" id="plan-note"></p>
-      <ol id="timeline" class="timeline" aria-label="방문 순서"></ol>
-      <p class="fare-note">구간 시간·요금은 직선거리로 계산한 추정치예요. 택시는 8명이라 보통 택시 2대(대당 4명) 기준이고, 2026년 8월 24일 오키나와 본섬 요금(기본 1.65km ¥650) 기준이에요. 실제 요금은 길·정체에 따라 달라요.</p>
-      <article class="detail" id="detail" aria-live="polite" aria-atomic="true"></article>
-    </section>
-  </div>
     <section class="card settle" id="settle" aria-labelledby="settle-title">
       <div class="settle-head">
         <div><h2 id="settle-title">정산</h2><p class="hint">미리 결제한 내역이에요. 칸을 눌러 고치거나 줄을 추가하면 이 기기에 저장돼요.</p></div>
@@ -614,30 +661,7 @@ h2{font-weight:650;letter-spacing:-.02em}
       </div>
       <p class="hint" style="margin-top:8px">1인당 금액은 원 단위에서 내림해요(나머지 몇 원은 낸 사람이 부담). 엔화로 쓴 돈은 통화를 ‘엔’으로 고르고 엔 금액 그대로 적으면 위 환율로 원화가 계산돼요. 카드 실제 청구액과는 조금 다를 수 있어요.</p>
     </section>
-    <details class="card delivery">
-      <summary>캐리어 배송과 보관</summary>
-      <p><strong>숙소 관리처 통화 확인</strong> 1405호는 무인 숙소예요. 체크인 전 캐리어 대리 수령·보관과 체크아웃 후 객실에 짐을 두고 기사에게 넘기는 방식은 모두 불가해요.</p>
-      <p><strong>1/13 도착일</strong> 텐부스 나하 1층 야마토(09:00–19:30)에 직접 맡긴 뒤 15:40쯤 찾아 체크인해요. 공항에서 텐부스로 보내려면 안내받은 14:00 접수 마감, 16:30 이후 수령, 개당 ¥1,000을 공항 카운터에서 확인하세요. 임시 보관 요금은 텐부스에서 확인하고, 자리가 부족하면 마키시역 코인로커도 볼 수 있어요. <a href="https://www.okinawayamato.co.jp/office/173/" target="_blank" rel="noopener">텐부스 영업소</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Makishi+Station+Naha" target="_blank" rel="noopener">마키시역 지도</a></p>
-      <p><strong>1/15 귀국일</strong> 10:00 체크아웃 후 짐을 가지고 텐부스로 가요. 남부(수족관·세나가섬)를 돌고 바로 공항으로 가니, 텐부스에서 공항행 배송을 맡기는 게 편해요. 14:00 전 접수, 16:00 이후 공항 국내선 2층 야마토 수령이 가능한지 확인하세요. 안 되면 점보택시를 10:40~16:00 대절해 짐을 싣고 다녀요. <a href="https://www.okinawayamato.co.jp/office/173/" target="_blank" rel="noopener">텐부스 영업소</a> · <a href="https://www.okinawayamato.co.jp/office/2/" target="_blank" rel="noopener">나하공항 2층 카운터</a></p>
-    </details>
-    <details class="card delivery tax-free">
-      <summary>일본 면세 · 2026년 11월부터 바뀐 방식</summary>
-      <p><strong>무엇이 바뀌었나</strong> 2026년 11월 1일 구매분부터 매장에서 바로 세금을 빼 주지 않아요. 일단 소비세(10%, 식품 8%)를 포함한 가격으로 결제하고, 출국할 때 공항에서 세관 확인을 받은 뒤 매장이 등록한 수단으로 세금만큼 돌려줘요. 우리 여행(2027년 1월)은 모두 새 방식이에요.</p>
-      <p><strong>기준</strong> 한 매장에서 하루에 세금 빼고 ¥5,000 이상 산 경우 대상이에요. 예전의 일반품·소모품 구분, 소모품 밀봉 포장, 소모품 ¥50만 상한은 없어졌어요. 대신 일본 안에서 먹거나 쓴 과자·화장품 등은 환급받을 수 없어요. 구매일로부터 90일 안에 출국해야 해요.</p>
-      <p><strong>① 살 때</strong> 면세 카운터에서 <em>구매하는 사람 본인의 여권</em>을 보여 주고 세금 포함 가격으로 결제해요. 이때 환급받을 수단(결제한 카드, 앱, 공항 현금 등 매장마다 다름)을 등록해요. 매장에 따라 처리·송금 수수료가 환급액에서 빠지니 얼마 빠지는지 그 자리에서 물어보세요. 영수증과 면세 안내 종이는 버리지 말고 모아 두세요.</p>
-      <p><strong>② 가족끼리 살 때</strong> 금액 기준과 환급은 여권(구매자) 단위예요. 한 사람 여권으로 몰아서 계산하면 ¥5,000을 넘기기 쉽고, 출국 때 그 사람이 물건과 여권을 함께 챙기면 돼요. 이모의 딸(15세)처럼 미성년자 여권으로 따로 살 경우 결제 카드·환급 수단은 매장에 미리 확인하세요.</p>
-      <p><strong>③ 여행 중</strong> 면세로 산 소모품은 뜯거나 먹지 마세요. 뜯어서 쓴 건 환급 대상에서 빠져요. 공항 세관에서 실물을 보여 달라고 할 수 있으니 물건을 바로 꺼낼 수 있게 한 가방에 모아 두면 편해요.</p>
-      <p><strong>④ 1/15 나하공항 국제선</strong> 체크인하고 짐을 부치기 <em>전에</em>, 국제선 출발 로비의 면세 수속 키오스크에 구매자 본인이 여권을 올려요. 나하공항은 Visit Japan Web으로 출발 로비 전용 Wi-Fi 구역(보안검사 전)에서 온라인 수속도 돼요. 화면 결과가 초록이면 끝이고, 빨강이면 지정된 세관 검사 장소에서 산 물건을 보여 줘요. 그래서 면세품은 확인이 끝날 때까지 부치지 말고 들고 있어야 해요. 수하물을 부친 뒤에는 수속할 수 없어요.</p>
-      <div class="callout">
-        <p><strong>나하공항 키오스크 위치</strong> 국제선 터미널 <em>3층 출발 로비 체크인 카운터 구역</em>에 면세 수속 키오스크 10대가 있어요. 에스컬레이터·엘리베이터로 3층에 올라오면 안내소 쪽 홀에 있고, 빨강 결과가 나왔을 때 가는 세관 검사 장소는 그 옆(안내소 옆)이에요.</p>
-        <p><strong>순서</strong> 3층 도착 → 키오스크에서 구매자별 여권 스캔 → 초록이면 체크인·짐 부치기 / 빨강이면 옆 세관 검사 장소에서 물건 보여 주기 → 체크인 → 보안검사. 공항 현금 환급을 고른 경우 셀프 현금 환급기는 보안검사를 지난 뒤 2층에 있다는 안내가 있어요.</p>
-        <p class="hint">키오스크 대수와 3층 체크인 구역 위치는 일본경제신문 보도 기준이에요. 홀 안의 세부 위치와 2층 현금 환급기는 민간 안내 사이트 정보라 당일 공항 안내판으로 다시 확인하세요. <a href="https://www.nikkei.com/article/DGXZQOJC263JE0W6A021C2000000/" target="_blank" rel="noopener">일본경제신문 기사</a> · <a href="https://jptaxrefund.com/ja/airport/naha" target="_blank" rel="noopener">나하공항 면세 수속 안내</a></p>
-      </div>
-      <p><strong>⑤ 공항 배송 짐</strong> 텐부스에서 공항으로 배송한 캐리어 안에 면세품이 있으면, 국내선 2층에서 찾은 뒤 국제선으로 와서 키오스크 수속을 마치고 부쳐요. 16:00쯤 공항 도착 계획이면 면세 수속 시간 20~30분을 더 잡아 두세요.</p>
-      <p><strong>⑥ 환급</strong> 세관 확인이 끝나면 매장이 등록한 수단으로 돌려줘요. 카드·계좌·앱은 며칠 걸릴 수 있어요. 환급이 안 들어오면 산 매장(또는 매장이 안내한 환급 대행사)에 문의해요.</p>
-      <p><strong>챙길 것</strong> 각자 여권 · 환급받을 카드 · 면세 영수증 · 뜯지 않은 면세품. 키오스크 위치는 아래 세관 지도에서 나하공항을 골라 출발 전에 확인하세요. <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener">일본 세관 면세 안내</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/map_CHECK.htm" target="_blank" rel="noopener">키오스크·검사장 지도</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00050.html" target="_blank" rel="noopener">관광청 출국·세관 확인 안내</a></p>
-      <p class="hint">2026년 12월 3일 일본 세관·관광청 안내 기준이에요. 환급 수단과 수수료는 매장마다 달라요.</p>
-    </details>
+  </div>
   <noscript><p>지도 번호와 상세 일정을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
 </main>
 <script>
@@ -1471,6 +1495,25 @@ if (SHARED_MAPS_KEY) {
     if (savedKey) { byId('google-base-forget').hidden = false; loadGoogleBase(savedKey); }
   } catch {}
 }
+function showView(name) {
+  for (const view of ['plan','info','booking']) byId(view + '-view').hidden = view !== name;
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === name)));
+  const nav = document.querySelector('.views');
+  if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
+}
+const VIEW_HASH = {plan:'',info:'info',booking:'booking'};
+function viewFromHash() {
+  const h = location.hash.slice(1);
+  if (h === 'booking' || h === 'settle') return 'booking';
+  if (h === 'info') return 'info';
+  return 'plan';
+}
+document.querySelectorAll('.views button').forEach(button => button.addEventListener('click', () => {
+  showView(button.dataset.view);
+  try { history.replaceState(null,'',VIEW_HASH[button.dataset.view] ? '#' + VIEW_HASH[button.dataset.view] : location.pathname + location.search); } catch {}
+}));
+window.addEventListener('hashchange',() => showView(viewFromHash()));
+if (viewFromHash() !== 'plan') showView(viewFromHash());
 </script>
 </body>
 </html>
