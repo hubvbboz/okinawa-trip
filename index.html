@@ -463,6 +463,9 @@ h2{font-weight:650;letter-spacing:-.02em}
   .map{height:clamp(230px,34svh,300px)}
   .planner>.card:first-child .key{padding-top:4px;padding-bottom:4px}
 }
+.seat-letters span{text-align:center;font-size:.75rem;font-weight:600;color:var(--muted)}
+.seat.is-ours{font-size:.75rem}
+.pax-seat{font-weight:600;color:var(--ai)}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -608,25 +611,25 @@ h2{font-weight:650;letter-spacing:-.02em}
           </div>
           <h3>탑승객 (여권 영문 이름 · 성 이름)</h3>
           <table class="pax">
-            <thead><tr><th>탑승객</th><th>오는 편 e티켓</th></tr></thead>
+            <thead><tr><th>탑승객</th><th>가는 편 좌석</th><th>오는 편 e티켓</th></tr></thead>
             <tbody>
-              <tr><td>JANG EUNSUK</td><td>839-5881644014</td></tr>
-              <tr><td>KIM JONGOK</td><td>839-5881644015</td></tr>
-              <tr><td>LEE EUNSOL</td><td>839-5881644016</td></tr>
-              <tr><td>GU JUNHWE</td><td>839-5881644017</td></tr>
-              <tr><td>LEE GYUSOL</td><td>839-5881644018</td></tr>
-              <tr><td>GU SEOHYEON</td><td>839-5881644019</td></tr>
-              <tr><td>JANG YOUNGSIL</td><td>839-5881644020</td></tr>
-              <tr><td>GU BOHYEON</td><td>839-5881644021</td></tr>
+              <tr><td>JANG EUNSUK</td><td><b class="pax-seat">5B</b></td><td>839-5881644014</td></tr>
+              <tr><td>KIM JONGOK</td><td><b class="pax-seat">5A</b></td><td>839-5881644015</td></tr>
+              <tr><td>LEE EUNSOL</td><td><b class="pax-seat">5C</b></td><td>839-5881644016</td></tr>
+              <tr><td>GU JUNHWE</td><td><b class="pax-seat">5E</b></td><td>839-5881644017</td></tr>
+              <tr><td>LEE GYUSOL</td><td><b class="pax-seat">4F</b></td><td>839-5881644018</td></tr>
+              <tr><td>GU SEOHYEON</td><td><b class="pax-seat">3F</b></td><td>839-5881644019</td></tr>
+              <tr><td>JANG YOUNGSIL</td><td><b class="pax-seat">5D</b></td><td>839-5881644020</td></tr>
+              <tr><td>GU BOHYEON</td><td><b class="pax-seat">5F</b></td><td>839-5881644021</td></tr>
             </tbody>
           </table>
           <p class="hint">가는 편(트리니티) e티켓 번호는 여정표에 아직 비어 있어요(--). 예약번호 TL68T5로 체크인하면 되고, 번호가 필요하면 트리니티 예약 조회에서 확인하세요.</p>
           <h3>가는 편 사전좌석 (TW279)</h3>
-          <div class="seatmap" role="img" aria-label="가는 편 좌석: 5열 양쪽 6석, 4열과 3열 오른쪽 창가 1석씩, 모두 8석">
-            <div class="seat-row seat-head"><span>왼쪽</span><span class="seat-aisle">열</span><span>오른쪽</span></div>
-            <div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">3</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">6</span></div><div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">4</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">5</span></div><div class="seat-row"><span class="seat is-ours">2</span><span class="seat is-ours">1</span><span class="seat is-ours">3</span><span class="seat-aisle">5</span><span class="seat is-ours">7</span><span class="seat is-ours">4</span><span class="seat is-ours">8</span></div>
+          <div class="seatmap" role="img" aria-label="가는 편 좌석: 5열 A부터 F까지 6석, 4F, 3F">
+            <div class="seat-row seat-letters"><span>A</span><span>B</span><span>C</span><span class="seat-aisle">열</span><span>D</span><span>E</span><span>F</span></div>
+            <div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">3</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">3F</span></div><div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">4</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">4F</span></div><div class="seat-row"><span class="seat is-ours">5A</span><span class="seat is-ours">5B</span><span class="seat is-ours">5C</span><span class="seat-aisle">5</span><span class="seat is-ours">5D</span><span class="seat is-ours">5E</span><span class="seat is-ours">5F</span></div>
           </div>
-          <p class="hint">5열에 6명이 나란히 앉고, 2명은 바로 앞 4열과 3열 오른쪽 끝 자리예요. 숫자는 좌석 선택 화면의 탑승객 순서예요. 좌석 알파벳은 체크인 때 탑승권에서 확인하세요. 사전좌석 결제는 카드 간편결제 <strong>121,600원</strong>.</p>
+          <p class="hint">5열 A~F에 6명이 나란히 앉고, 4F와 3F에 1명씩 앉아요. 사람별 좌석은 위 탑승객 표에 있어요. 사전좌석 결제는 카드 간편결제 <strong>121,600원</strong>.</p>
           <h3>수하물 (1인당 · 양방향 같음)</h3>
           <ul>
             <li>위탁 15kg (가로+세로+높이 203cm 이내)</li>
