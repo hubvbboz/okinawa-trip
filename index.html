@@ -468,6 +468,12 @@ h2{font-weight:650;letter-spacing:-.02em}
 .pax-seat{font-weight:600;color:var(--ai)}
 .pax th,.pax td:nth-child(n+2){white-space:nowrap}
 .pax td:nth-child(2),.pax th:nth-child(2){padding-inline:8px}
+.leg-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 12px;padding:4px;border-radius:10px;background:var(--ai-mist)}
+.leg-switch button{min-height:52px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:.9375rem;font-weight:600;color:var(--muted);line-height:1.3}
+.leg-switch button small{display:block;font-size:.75rem;font-weight:400}
+.leg-switch button[aria-pressed="true"]{background:#fff;color:var(--ai);box-shadow:0 0 0 1px var(--line)}
+.pax td:nth-child(2){font-weight:600;color:var(--ai)}
+.pax .tbd{color:var(--muted);font-weight:400}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -611,27 +617,49 @@ h2{font-weight:650;letter-spacing:-.02em}
             <button type="button" class="code" data-copy="PBY9KA"><small>오는 편 이스타 ZE634</small><b>PBY9KA</b></button>
             <button type="button" class="code" data-copy="1400831812407690"><small>트립닷컴 예약번호</small><b>1400831812407690</b></button>
           </div>
-          <h3>탑승객 (여권 영문 이름 · 성 이름)</h3>
-          <table class="pax">
-            <thead><tr><th>탑승객</th><th>좌석<span class="visually-hidden"> (가는 편 TW279)</span></th><th>오는 편 e티켓</th></tr></thead>
-            <tbody>
-              <tr><td>JANG EUNSUK</td><td><b class="pax-seat">5B</b></td><td>839-5881644014</td></tr>
-              <tr><td>KIM JONGOK</td><td><b class="pax-seat">5A</b></td><td>839-5881644015</td></tr>
-              <tr><td>LEE EUNSOL</td><td><b class="pax-seat">5C</b></td><td>839-5881644016</td></tr>
-              <tr><td>GU JUNHWE</td><td><b class="pax-seat">5E</b></td><td>839-5881644017</td></tr>
-              <tr><td>LEE GYUSOL</td><td><b class="pax-seat">4F</b></td><td>839-5881644018</td></tr>
-              <tr><td>GU SEOHYEON</td><td><b class="pax-seat">3F</b></td><td>839-5881644019</td></tr>
-              <tr><td>JANG YOUNGSIL</td><td><b class="pax-seat">5D</b></td><td>839-5881644020</td></tr>
-              <tr><td>GU BOHYEON</td><td><b class="pax-seat">5F</b></td><td>839-5881644021</td></tr>
-            </tbody>
-          </table>
-          <p class="hint">가는 편(트리니티) e티켓 번호는 여정표에 아직 비어 있어요(--). 예약번호 TL68T5로 체크인하면 되고, 번호가 필요하면 트리니티 예약 조회에서 확인하세요.</p>
-          <h3>가는 편 사전좌석 (TW279)</h3>
-          <div class="seatmap" role="img" aria-label="가는 편 좌석: 5열 A부터 F까지 6석, 4F, 3F">
-            <div class="seat-row seat-letters"><span>A</span><span>B</span><span>C</span><span class="seat-aisle">열</span><span>D</span><span>E</span><span>F</span></div>
-            <div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">3</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">3F</span></div><div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">4</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">4F</span></div><div class="seat-row"><span class="seat is-ours">5A</span><span class="seat is-ours">5B</span><span class="seat is-ours">5C</span><span class="seat-aisle">5</span><span class="seat is-ours">5D</span><span class="seat is-ours">5E</span><span class="seat is-ours">5F</span></div>
+          <h3>탑승객 · 좌석 · e티켓 (여권 영문 이름 · 성 이름)</h3>
+          <div class="leg-switch" role="group" aria-label="항공편 고르기">
+            <button type="button" data-leg="out" aria-pressed="true">가는 편<small>TW279 · 1/13 인천→나하</small></button>
+            <button type="button" data-leg="back" aria-pressed="false">오는 편<small>ZE634 · 1/15 나하→인천</small></button>
           </div>
-          <p class="hint">5열 A~F에 6명이 나란히 앉고, 4F와 3F에 1명씩 앉아요. 사람별 좌석은 위 탑승객 표에 있어요. 사전좌석 결제는 카드 간편결제 <strong>121,600원</strong>.</p>
+          <div data-leg-panel="out">
+            <table class="pax">
+              <thead><tr><th>탑승객</th><th>좌석</th><th>e티켓</th></tr></thead>
+              <tbody>
+                <tr><td>JANG EUNSUK</td><td><b class="pax-seat">5B</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>KIM JONGOK</td><td><b class="pax-seat">5A</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>LEE EUNSOL</td><td><b class="pax-seat">5C</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>GU JUNHWE</td><td><b class="pax-seat">5E</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>LEE GYUSOL</td><td><b class="pax-seat">4F</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>GU SEOHYEON</td><td><b class="pax-seat">3F</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>JANG YOUNGSIL</td><td><b class="pax-seat">5D</b></td><td><span class="tbd">미발급</span></td></tr>
+                <tr><td>GU BOHYEON</td><td><b class="pax-seat">5F</b></td><td><span class="tbd">미발급</span></td></tr>
+              </tbody>
+            </table>
+            <p class="hint">가는 편(트리니티) e티켓 번호는 여정표에 아직 비어 있어요. 예약번호 TL68T5로 체크인하면 되고, 번호가 필요하면 트리니티 예약 조회에서 확인하세요.</p>
+            <h3>가는 편 사전좌석 (TW279)</h3>
+            <div class="seatmap" role="img" aria-label="가는 편 좌석: 5열 A부터 F까지 6석, 4F, 3F">
+              <div class="seat-row seat-letters"><span>A</span><span>B</span><span>C</span><span class="seat-aisle">열</span><span>D</span><span>E</span><span>F</span></div>
+              <div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">3</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">3F</span></div><div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">4</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">4F</span></div><div class="seat-row"><span class="seat is-ours">5A</span><span class="seat is-ours">5B</span><span class="seat is-ours">5C</span><span class="seat-aisle">5</span><span class="seat is-ours">5D</span><span class="seat is-ours">5E</span><span class="seat is-ours">5F</span></div>
+            </div>
+            <p class="hint">5열 A~F에 6명이 나란히 앉고, 4F와 3F에 1명씩 앉아요. 사전좌석 결제는 카드 간편결제 <strong>121,600원</strong>.</p>
+          </div>
+          <div data-leg-panel="back" hidden>
+            <table class="pax">
+              <thead><tr><th>탑승객</th><th>좌석</th><th>e티켓</th></tr></thead>
+              <tbody>
+                <tr><td>JANG EUNSUK</td><td><span class="tbd">미정</span></td><td>839-5881644014</td></tr>
+                <tr><td>KIM JONGOK</td><td><span class="tbd">미정</span></td><td>839-5881644015</td></tr>
+                <tr><td>LEE EUNSOL</td><td><span class="tbd">미정</span></td><td>839-5881644016</td></tr>
+                <tr><td>GU JUNHWE</td><td><span class="tbd">미정</span></td><td>839-5881644017</td></tr>
+                <tr><td>LEE GYUSOL</td><td><span class="tbd">미정</span></td><td>839-5881644018</td></tr>
+                <tr><td>GU SEOHYEON</td><td><span class="tbd">미정</span></td><td>839-5881644019</td></tr>
+                <tr><td>JANG YOUNGSIL</td><td><span class="tbd">미정</span></td><td>839-5881644020</td></tr>
+                <tr><td>GU BOHYEON</td><td><span class="tbd">미정</span></td><td>839-5881644021</td></tr>
+              </tbody>
+            </table>
+            <p class="hint">오는 편(이스타) 좌석은 아직 이 페이지에 없어요. 사전좌석을 정했다면 이스타항공 예약 조회(예약번호 PBY9KA)에서 확인하고, 아니면 체크인 때 배정돼요.</p>
+          </div>
           <h3>수하물 (1인당 · 양방향 같음)</h3>
           <ul>
             <li>위탁 15kg (가로+세로+높이 203cm 이내)</li>
@@ -1536,6 +1564,10 @@ if (viewFromHash() !== 'plan') showView(viewFromHash());
   mapStickObserver.observe(mapCard);
   mapStickObserver.observe(daysNav);
 }
+document.querySelectorAll('.leg-switch button').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.leg-switch button').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+  document.querySelectorAll('[data-leg-panel]').forEach(panel => { panel.hidden = panel.dataset.legPanel !== button.dataset.leg; });
+}));
 </script>
 </body>
 </html>
