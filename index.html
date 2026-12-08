@@ -1108,7 +1108,7 @@ try { settleEditable = localStorage.getItem(SETTLE_EDITOR) === '1'; } catch {}
 byId('settle').classList.toggle('is-readonly',!settleEditable);
 byId('settle-people').readOnly = byId('settle-rate').readOnly = !settleEditable;
 if (settleEditable) byId('settle-hint').textContent = '편집 모드예요(이 기기만). 칸을 눌러 고치거나 줄을 추가하면 이 기기에 저장돼요.';
-const SETTLE_CATS = ['항공','숙소','보험','교통','식비','쇼핑','입장료','기타'];
+const SETTLE_CATS = ['항공','숙소','보험','교통','통신','식비','쇼핑','입장료','기타'];
 const SETTLE_DEFAULT = [
   {date:'2026-12-02',cat:'항공',item:'왕복 항공권 8명 (트리니티 TW279 · 이스타 ZE634)',via:'트립닷컴 · 토스뱅크 체크카드',payer:'보현',cur:'KRW',amount:3747200},
   {date:'2026-12-08',cat:'항공',item:'가는 편 사전좌석 8석 (트리니티 TW279)',via:'트리니티항공 · 카드 간편결제',payer:'보현',cur:'KRW',amount:121600},
