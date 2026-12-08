@@ -455,6 +455,14 @@ h2{font-weight:650;letter-spacing:-.02em}
 .booking-flights h2{margin-bottom:12px}
 .settle-sum b{white-space:nowrap;font-size:clamp(1.0625rem,4.6vw,1.25rem)}
 @media(max-width:743px){.booking-flights{padding:16px}.views{margin:0 0 12px}.booking-flights .flight{padding:12px 10px}.booking-flights .flight-time{font-size:1.0625rem;gap:4px}}
+/* ── Phone: the map card sticks under the day tabs, only the map itself stays in view ── */
+@media(max-width:1127px){
+  .planner>.card:first-child{position:sticky;top:var(--map-stick,0px);z-index:20;box-shadow:0 6px 12px -8px rgba(20,28,54,.25)}
+}
+@media(max-width:743px){
+  .map{height:clamp(230px,34svh,300px)}
+  .planner>.card:first-child .key{padding-top:4px;padding-bottom:4px}
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -697,8 +705,8 @@ const umikaji = ['瀬長島ウミカジテラス',26.176661,127.640588];
 const days = [
   {date:'1/13 수',label:'나하 도착',
     title:'나하 도착 · 평화거리와 쓰보야',note:'10:35 나하 도착 · 포타마 점심 · 쓰보야 도자기 골목 · 16:00 체크인 · 저녁 후 돈키호테',
-    walking:[1,11], transfer:[airport,baggage],
-    tips:{0:'예약한 차량으로 이동해요. 짐과 8명이 함께 타려면 9인승 점보택시·밴 예약이 편해요.',4:'쓰보야에서 텐부스까지는 평화거리 지붕 아래로 걸어 돌아와요.',5:'캐리어를 끌고 가야 해서 짐 담당 + 할머니는 택시 1대(기본요금 수준), 나머지는 걸어가면 좋아요.',6:'할머니가 힘드시면 택시 1대만 불러도 기본요금 수준이에요.',9:'할머니와 쉬고 싶은 가족은 여기서 먼저 숙소로 돌아가도 돼요(약 400m).'},
+    walking:[1,10], transfer:[airport,baggage],
+    tips:{0:'예약한 차량으로 이동해요. 짐과 8명이 함께 타려면 9인승 점보택시·밴 예약이 편해요.',4:'가족은 쓰보야에서 숙소로 바로 걸어가요(약 480m). 짐 담당 2명은 따로 텐부스에서 캐리어를 찾아 택시로 와요.',5:'할머니가 힘드시면 택시 1대만 불러도 기본요금 수준이에요.',8:'할머니와 쉬고 싶은 가족은 여기서 먼저 숙소로 돌아가도 돼요(약 400m).'},
     stops:[
       {place:airport,time:'10:35',name:'나하공항 도착',
        activity:'트리니티항공 TW279(인천 08:15 출발)로 도착해요. 입국 수속과 짐 찾기를 마치면 차량으로 텐부스 나하 방면에 가요.',
@@ -712,16 +720,12 @@ const days = [
       {place:heiwadori,time:'13:00–13:40',name:'평화거리(헤이와도리) 상점가',
        activity:'지붕이 있는 시장 골목을 천천히 걸으며 간식과 기념품을 구경해요. 비가 와도 괜찮아요.',
        prep:'골목이 좁고 사람이 많을 수 있어요. 흩어지면 텐부스 나하 1층에서 만나기로 정해 두세요.'},
-      {place:tsuboya,time:'13:40–15:00',name:'쓰보야 야치문도리 (도자기 골목)',
+      {place:tsuboya,time:'13:40–15:45',name:'쓰보야 야치문도리 (도자기 골목)',
        activity:'오키나와 전통 도자기(야치문)와 시사 공방 골목이에요. 그릇·젓가락 받침 같은 작은 기념품을 고르기 좋아요. 서현이가 가고 싶어 한 곳이에요.',
-       prep:'돌길과 완만한 경사가 있어요. 할머니는 입구 쪽 가게와 카페에서 쉬고, 걷고 싶은 가족만 안쪽까지 가요.',
+       prep:'돌길과 완만한 경사가 있어요. 할머니는 입구 쪽 가게와 카페에서 쉬고, 걷고 싶은 가족만 안쪽까지 가요. 짐 담당 2명은 15:20쯤 먼저 텐부스로 가서(약 580m) 캐리어를 찾고, 택시(대당 ¥650쯤, 캐리어가 많으면 2대)로 숙소에 와요. 보관 영수증을 챙기세요.',
        source:['Google 지도 · 쓰보야 야치문도리','https://www.google.com/maps/search/?api=1&query=%E5%A3%BA%E5%B1%8B%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E9%80%9A%E3%82%8A']},
-      {place:baggage,time:'15:40쯤',name:'텐부스 나하에서 짐 찾기',
-       activity:'짐 담당 1~2명이 캐리어를 찾고, 나머지 가족은 숙소에서 합류해도 돼요.',
-       prep:'보관 영수증과 캐리어 개수를 확인하세요.',
-       source:baggageSource},
       {place:stay,time:'16:00 이후',name:'블란시에라 1405호 체크인',
-       activity:'짐을 풀고 저녁 전까지 쉬어요. 할머니께 침대가 있는 방을 우선 배정해요.',
+       activity:'가족은 쓰보야에서 걸어와 체크인하고, 택시로 캐리어를 싣고 온 짐 담당과 숙소에서 만나요. 짐을 풀고 저녁 전까지 쉬어요. 할머니께 침대가 있는 방을 우선 배정해요.',
        prep:'출입 안내를 저장해요. 건물 입구부터 객실 문까지 계단 없이 이동할 수 있는지는 운영자 확인이 필요해요.',
        source:['1405호 숙박 안내',booking]},
       {place:hanaRyukyu,time:'18:00쯤',name:'하나류큐 저녁과 산신 공연',
@@ -1516,6 +1520,17 @@ document.querySelectorAll('.views button').forEach(button => button.addEventList
 }));
 window.addEventListener('hashchange',() => showView(viewFromHash()));
 if (viewFromHash() !== 'plan') showView(viewFromHash());
+{
+  const mapCard = map.closest('.card');
+  const daysNav = byId('days');
+  const updateMapStick = () => {
+    const offset = map.getBoundingClientRect().top - mapCard.getBoundingClientRect().top;
+    mapCard.style.setProperty('--map-stick',Math.round(daysNav.offsetHeight - offset) + 'px');
+  };
+  const mapStickObserver = new ResizeObserver(updateMapStick);
+  mapStickObserver.observe(mapCard);
+  mapStickObserver.observe(daysNav);
+}
 </script>
 </body>
 </html>
