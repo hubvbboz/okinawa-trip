@@ -1122,7 +1122,7 @@ function fitMap() {
     // and only zoom in if most of the day's places still show
     const unique = [...new Map(points.map(p => [p[0].toFixed(5) + ',' + p[1].toFixed(5),p])).values()];
     const k = 2 ** (fitZoom + 1);
-    const halfW = map.clientWidth / 2 - 28, halfH = map.clientHeight / 2 - 28;
+    const halfW = map.clientWidth / 2 - 64, halfH = map.clientHeight / 2 - 44; // keep pins clear of the zoom buttons and edges
     const visible = c => unique.filter(p => Math.abs(p[0] - c[0]) * k < halfW && Math.abs(p[1] - c[1]) * k < halfH).length;
     const candidates = [...unique];
     for (let i = 0; i < unique.length; i++) for (let j = i + 1; j < unique.length; j++) candidates.push([(unique[i][0] + unique[j][0]) / 2,(unique[i][1] + unique[j][1]) / 2]);
