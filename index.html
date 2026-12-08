@@ -860,6 +860,16 @@ h2{font-weight:650;letter-spacing:-.02em}
         <li><b>주소 칸</b> '해외 거주'를 고르고 대표자 한국 주소를 영문으로, 동·호수까지 써요.</li>
       </ul>
     </section>
+    <section class="card booking-flights pickup-card stay-card" aria-labelledby="esim-title">
+      <h2 id="esim-title">eSIM · 일본 데이터</h2>
+      <p class="stay-line"><b>일본 올데이 플러스 무제한 3일 × 7개</b> · 데이터 완전 무제한 + 로깨비톡 무료 통화</p>
+      <ul class="pickup-facts">
+        <li><b>주문</b> 2026/12/8 · 주문번호 <b>261208-7348794</b> · 결제 완료</li>
+        <li><b>결제</b> 48,160원 (상품 60,200원 − 쿠폰 12,040원, 네이버페이)</li>
+        <li><b>할 일</b> 주문 상세에서 '발권하기'를 눌러 QR을 받고, 출국 전에 한국에서 와이파이로 설치해 둬요. 일본에 도착하면 eSIM 회선을 켜고 데이터 로밍을 켜요.</li>
+        <li><b>개수</b> 8명 중 7개예요. 나머지 1명은 따로 준비하는지 확인하세요.</li>
+      </ul>
+    </section>
     <section class="card settle" id="settle" aria-labelledby="settle-title">
       <div class="settle-head">
         <div><h2 id="settle-title">정산</h2><p class="hint" id="settle-hint">미리 결제한 내역이에요.</p></div>
@@ -1104,7 +1114,8 @@ const SETTLE_DEFAULT = [
   {date:'2026-12-08',cat:'항공',item:'가는 편 사전좌석 8석 (트리니티 TW279)',via:'트리니티항공 · 카드 간편결제',payer:'보현',cur:'KRW',amount:121600},
   {date:'2026-12-03',cat:'보험',item:'여행자보험',via:'카카오페이 · 토스뱅크 체크카드',payer:'보현',cur:'KRW',amount:134570},
   {date:'2026-12-03',cat:'숙소',item:'블란시에라 나하 가이난 1405호 (2박)',via:'알리페이 · 네이버페이 간편결제',payer:'보현',cur:'KRW',amount:678448},
-  {date:'2026-12-08',cat:'교통',item:'1일차 공항 픽업 밴 (KKday 컴포트 10인승)',via:'KKday',payer:'보현',cur:'KRW',amount:89864}
+  {date:'2026-12-08',cat:'교통',item:'1일차 공항 픽업 밴 (KKday 컴포트 10인승)',via:'KKday',payer:'보현',cur:'KRW',amount:89864},
+  {date:'2026-12-08',cat:'통신',item:'일본 eSIM 무제한 3일 × 7개 (주문 261208-7348794)',via:'네이버페이 · 쿠폰 −12,040원',payer:'보현',cur:'KRW',amount:48160}
 ];
 const DEFAULT_RATE = 8.2; // 원 per 1엔, 2026-12-07 기준
 let settleRows;
@@ -1112,6 +1123,7 @@ try { settleRows = settleEditable ? JSON.parse(localStorage.getItem(SETTLE_STORE
 if (!Array.isArray(settleRows?.rows)) settleRows = {people:8,seatAdded:true,rows:SETTLE_DEFAULT.map(r => ({...r}))};
 if (!settleRows.seatAdded) { settleRows.seatAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('사전좌석'))) settleRows.rows.splice(1,0,{...SETTLE_DEFAULT[1]}); }
 if (!settleRows.pickupAdded) { settleRows.pickupAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('공항 픽업'))) settleRows.rows.push({...SETTLE_DEFAULT[4]}); }
+if (!settleRows.esimAdded) { settleRows.esimAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('eSIM'))) settleRows.rows.push({...SETTLE_DEFAULT[5]}); }
 for (const row of settleRows.rows) row.cur ||= 'KRW';
 settleRows.rate ||= DEFAULT_RATE;
 const won = n => Math.round(n).toLocaleString('ko-KR');
