@@ -460,6 +460,11 @@ h2{font-weight:650;letter-spacing:-.02em}
 .pickup-card .flight-time{grid-template-columns:auto auto auto;justify-content:start;column-gap:14px}
 .pickup-facts{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:var(--body);font-size:.875rem;line-height:1.55}
 .pickup-facts b{font-weight:600;color:var(--ink);margin-right:6px}
+.settle.is-readonly :is(.settle-actions,.rate-bar button,.sheet .del){display:none}
+.settle.is-readonly :is(.settle-sum input,.rate-bar input){border-color:transparent;background:none;padding:0;width:auto;max-width:4.5em;min-height:0;pointer-events:none}
+.settle.is-readonly .sheet{min-width:760px}
+.sheet .ro{display:block;padding:0 8px;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:.9375rem}
+.sheet td.num .ro{text-align:right}
 /* ── Phone: the map card sticks under the day tabs, only the map itself stays in view ── */
 @media(max-width:1127px){
   .planner>.card:first-child{position:sticky;top:var(--map-stick,0px);z-index:20;box-shadow:0 6px 12px -8px rgba(20,28,54,.25)}
@@ -647,7 +652,6 @@ h2{font-weight:650;letter-spacing:-.02em}
               <div class="seat-row seat-letters"><span>A</span><span>B</span><span>C</span><span class="seat-aisle">열</span><span>D</span><span>E</span><span>F</span></div>
               <div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">3</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">3F</span></div><div class="seat-row"><span class="seat"></span><span class="seat"></span><span class="seat"></span><span class="seat-aisle">4</span><span class="seat"></span><span class="seat"></span><span class="seat is-ours">4F</span></div><div class="seat-row"><span class="seat is-ours">5A</span><span class="seat is-ours">5B</span><span class="seat is-ours">5C</span><span class="seat-aisle">5</span><span class="seat is-ours">5D</span><span class="seat is-ours">5E</span><span class="seat is-ours">5F</span></div>
             </div>
-            <p class="hint">5열 A~F에 6명이 나란히 앉고, 4F와 3F에 1명씩 앉아요. 사전좌석 결제는 카드 간편결제 <strong>121,600원</strong>.</p>
           </div>
           <div data-leg-panel="back" hidden>
             <table class="pax">
@@ -671,10 +675,6 @@ h2{font-weight:650;letter-spacing:-.02em}
             <li>기내 1개 55×40×20cm + 개인 물품 1개 40×30×15cm</li>
             <li>기내 + 개인 물품 합계 10kg 이내</li>
           </ul>
-          <h3>결제</h3>
-          <p>2026년 12월 2일 트립닷컴 예약 · 네이버페이 <strong>3,747,200원</strong> (운임 2,007,200 + 세금·수수료 1,660,000 + 발권수수료 80,000) · 8명 1인당 약 468,400원</p>
-          <h3>원본 PDF</h3>
-          <p class="hint">전자항공권·영수증·숙소 예약 확인서 PDF는 공유 페이지에 올릴 수 없어서 예약한 사람의 기기에만 있어요. 필요하면 예약한 사람에게 받아 주세요.</p>
         </div>
       </details>
     </section>
@@ -702,7 +702,7 @@ h2{font-weight:650;letter-spacing:-.02em}
     </section>
     <section class="card settle" id="settle" aria-labelledby="settle-title">
       <div class="settle-head">
-        <div><h2 id="settle-title">정산</h2><p class="hint">미리 결제한 내역이에요. 칸을 눌러 고치거나 줄을 추가하면 이 기기에 저장돼요.</p></div>
+        <div><h2 id="settle-title">정산</h2><p class="hint" id="settle-hint">미리 결제한 내역이에요.</p></div>
       </div>
       <div class="settle-sum">
         <div><small>총 지출</small><b id="settle-total">0원</b></div>
@@ -723,13 +723,11 @@ h2{font-weight:650;letter-spacing:-.02em}
           <tfoot><tr><td class="rowno"></td><td colspan="7">합계 (원)</td><td class="num" id="settle-foot-total">0</td><td class="num" id="settle-foot-per">0</td><td></td></tr></tfoot>
         </table>
       </div>
-      <div class="settle-cats" id="settle-cats"></div>
       <div class="settle-actions">
         <button type="button" class="primary" id="settle-add">+ 줄 추가</button>
         <button type="button" id="settle-csv">엑셀(CSV)로 저장</button>
         <button type="button" id="settle-reset">처음 내역으로 되돌리기</button>
       </div>
-      <p class="hint" style="margin-top:8px">1인당 금액은 원 단위에서 내림해요(나머지 몇 원은 낸 사람이 부담). 엔화로 쓴 돈은 통화를 ‘엔’으로 고르고 엔 금액 그대로 적으면 위 환율로 원화가 계산돼요. 카드 실제 청구액과는 조금 다를 수 있어요.</p>
     </section>
   </div>
   <noscript><p>지도 번호와 상세 일정을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
@@ -904,6 +902,16 @@ document.querySelectorAll('.code[data-copy]').forEach(button => button.addEventL
 }));
 
 const SETTLE_STORE = 'okinawa-trip-settle-v1';
+const SETTLE_EDITOR = 'okinawa-trip-settle-editor';
+if (location.hash === '#settle-edit' || location.hash === '#settle-lock') {
+  try { location.hash === '#settle-edit' ? localStorage.setItem(SETTLE_EDITOR,'1') : localStorage.removeItem(SETTLE_EDITOR); } catch {}
+  history.replaceState(null,'','#settle'); showView('booking');
+}
+let settleEditable = false;
+try { settleEditable = localStorage.getItem(SETTLE_EDITOR) === '1'; } catch {}
+byId('settle').classList.toggle('is-readonly',!settleEditable);
+byId('settle-people').readOnly = byId('settle-rate').readOnly = !settleEditable;
+if (settleEditable) byId('settle-hint').textContent = '편집 모드예요(이 기기만). 칸을 눌러 고치거나 줄을 추가하면 이 기기에 저장돼요.';
 const SETTLE_CATS = ['항공','숙소','보험','교통','식비','쇼핑','입장료','기타'];
 const SETTLE_DEFAULT = [
   {date:'2026-12-02',cat:'항공',item:'왕복 항공권 8명 (트리니티 TW279 · 이스타 ZE634)',via:'트립닷컴 · 토스뱅크 체크카드',payer:'보현',cur:'KRW',amount:3747200},
@@ -914,7 +922,7 @@ const SETTLE_DEFAULT = [
 ];
 const DEFAULT_RATE = 8.2; // 원 per 1엔, 2026-12-07 기준
 let settleRows;
-try { settleRows = JSON.parse(localStorage.getItem(SETTLE_STORE)) || null; } catch { settleRows = null; }
+try { settleRows = settleEditable ? JSON.parse(localStorage.getItem(SETTLE_STORE)) || null : null; } catch { settleRows = null; }
 if (!Array.isArray(settleRows?.rows)) settleRows = {people:8,seatAdded:true,rows:SETTLE_DEFAULT.map(r => ({...r}))};
 if (!settleRows.seatAdded) { settleRows.seatAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('사전좌석'))) settleRows.rows.splice(1,0,{...SETTLE_DEFAULT[1]}); }
 if (!settleRows.pickupAdded) { settleRows.pickupAdded = true; if (!settleRows.rows.some(r => String(r.item).includes('공항 픽업'))) settleRows.rows.push({...SETTLE_DEFAULT[4]}); }
@@ -922,7 +930,7 @@ for (const row of settleRows.rows) row.cur ||= 'KRW';
 settleRows.rate ||= DEFAULT_RATE;
 const won = n => Math.round(n).toLocaleString('ko-KR');
 const toKrw = row => (Number(row.amount) || 0) * (row.cur === 'JPY' ? Number(settleRows.rate) || 0 : 1);
-function saveSettle() { try { localStorage.setItem(SETTLE_STORE,JSON.stringify(settleRows)); } catch {} }
+function saveSettle() { if (!settleEditable) return; try { localStorage.setItem(SETTLE_STORE,JSON.stringify(settleRows)); } catch {} }
 function rateNote() {
   const note = byId('settle-rate-note');
   const when = settleRows.rateDate ? new Date(settleRows.rateDate).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}) : '';
@@ -961,13 +969,6 @@ function settleTotals() {
     tr.querySelector('.krw').textContent = won(toKrw(row));
     tr.querySelector('.per').textContent = won(Math.floor(toKrw(row) / people));
   });
-  const byCat = {};
-  for (const row of settleRows.rows) byCat[row.cat] = (byCat[row.cat] || 0) + toKrw(row);
-  byId('settle-cats').replaceChildren(...Object.entries(byCat).filter(([,v]) => v).map(([cat,v]) => {
-    const chip = document.createElement('span');
-    chip.textContent = cat + ' ' + won(v) + '원 · ' + Math.round(v / (total || 1) * 100) + '%';
-    return chip;
-  }));
 }
 function renderSettle() {
   byId('settle-people').value = settleRows.people;
@@ -978,6 +979,11 @@ function renderSettle() {
     const cell = (cls, el) => { const td = document.createElement('td'); if (cls) td.className = cls; if (el) td.append(el); tr.append(td); return td; };
     cell('rowno').textContent = i + 1;
     const input = (key, type = 'text', label) => {
+      if (!settleEditable) {
+        const el = document.createElement('span'); el.className = 'ro';
+        el.textContent = key === 'amount' ? won(row.amount) : key === 'date' ? String(row.date || '').slice(5).replace('-','/') : row[key] ?? '';
+        return el;
+      }
       const el = document.createElement('input');
       el.type = type; el.value = row[key] ?? ''; el.setAttribute('aria-label',(i + 1) + '번 ' + label);
       if (type === 'number') { el.inputMode = 'numeric'; el.min = '0'; el.step = '1'; }
@@ -985,6 +991,7 @@ function renderSettle() {
       return el;
     };
     const select = (key, options, label) => {
+      if (!settleEditable) { const el = document.createElement('span'); el.className = 'ro'; el.textContent = (options.find(([v]) => v === row[key]) || [,''])[1]; return el; }
       const el = document.createElement('select');
       el.setAttribute('aria-label',(i + 1) + '번 ' + label);
       for (const [value,text] of options) el.add(new Option(text,value,false,value === row[key]));
