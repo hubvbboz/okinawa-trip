@@ -466,6 +466,10 @@ h2{font-weight:650;letter-spacing:-.02em}
 .settle.is-readonly .sheet thead th:nth-child(2){width:72px!important}.settle.is-readonly .sheet thead th:nth-child(3){width:64px!important}.settle.is-readonly .sheet thead th:nth-child(7){width:52px!important}
 .sheet .ro{display:block;padding:0 8px;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:.9375rem}
 .sheet td.num .ro{text-align:right}
+.pdf-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.pdf-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ai);background:#fff;color:var(--ai);font-size:.9375rem;font-weight:600;text-decoration:none;transition-property:transform,background-color;transition-duration:.15s;transition-timing-function:ease-out}
+.pdf-btn:active{transform:scale(.96)}
+@media(hover:hover){.pdf-btn:hover{background:var(--ai-mist)}}
 /* ── Phone: the map card sticks under the day tabs, only the map itself stays in view ── */
 @media(max-width:1127px){
   .planner>.card:first-child{position:sticky;top:var(--map-stick,0px);z-index:20;box-shadow:0 6px 12px -8px rgba(20,28,54,.25)}
@@ -618,6 +622,7 @@ h2{font-weight:650;letter-spacing:-.02em}
           <span class="flight-cta">예약 조회 <span aria-hidden="true">↗</span></span>
         </a>
       </div>
+      <div class="pdf-links"><a class="pdf-btn" href="pdf/eticket.pdf" type="application/pdf" target="_blank" rel="noopener">전자항공권 보기 (PDF) <span aria-hidden="true">↗</span></a></div>
       <p class="flight-note" id="flight-note">비회원 조회는 위 항공사 예약번호와 탑승객 영문 이름(성·이름)으로 해요. 가는 편은 인천 T1, 오는 편은 나하공항 국제선이에요.</p>
       <details class="ticket">
         <summary>항공권·영수증 · 8명</summary>
@@ -685,7 +690,7 @@ h2{font-weight:650;letter-spacing:-.02em}
         <a class="flight" href="https://www.kkday.com/ko/member/order/index" target="_blank" rel="noopener">
           <span class="flight-label">1일차 · <time datetime="2027-01-13T10:35">1/13 수 10:35</time></span>
           <span class="flight-airline">KKday 컴포트 10인승 밴</span>
-          <span class="flight-pnr">TW279 도착 연동 · 결제 <b>89,864원</b></span>
+          <span class="flight-pnr">예약번호 <b>26KK201364425</b> · TW279 연동</span>
           <span class="flight-time">
             <span><span class="flight-city">출발</span>나하공항</span><span aria-hidden="true">→</span>
             <span><span class="flight-city">도착</span>텐부스 나하</span>
@@ -693,12 +698,14 @@ h2{font-weight:650;letter-spacing:-.02em}
           <span class="flight-cta">KKday 주문 조회 <span aria-hidden="true">↗</span></span>
         </a>
       </div>
+      <div class="pdf-links"><a class="pdf-btn" href="pdf/pickup-voucher.pdf" type="application/pdf" target="_blank" rel="noopener">바우처 보기 (PDF) <span aria-hidden="true">↗</span></a></div>
       <ul class="pickup-facts">
-        <li><b>만나는 곳</b> 입국장에서 기사가 이름 피켓(GU BOHYEON)을 들고 기다려요.</li>
+        <li><b>만나는 곳</b> 입국장에서 기사가 이름 피켓(GU BOHYEON)을 들고 기다려요. 기사에게 예약번호를 알려 주세요.</li>
         <li><b>무료 대기</b> 실제 도착 시각부터 90분이에요. 항공편이 늦어져도 맞춰 와요.</li>
         <li><b>내리는 곳</b> てんぶす那覇(牧志 3-2-10), 국제거리 쪽 입구로 요청해 뒀어요.</li>
         <li><b>무료 취소</b> 2027/1/11 23:59까지예요.</li>
-        <li><b>업체</b> 漫时光株式会社 · 바우처는 예약한 이메일로 와요.</li>
+        <li><b>업체</b> 漫时光株式会社 · <a href="tel:+818043103119">+81 80-4310-3119</a></li>
+        <li><b>결제</b> 89,864원 (KKday)</li>
       </ul>
     </section>
     <section class="card settle" id="settle" aria-labelledby="settle-title">
