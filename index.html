@@ -386,6 +386,7 @@ header :focus-visible{outline-color:var(--ai-3)}
 .pins button[aria-pressed="true"]{background:var(--ink);color:#fff;transform:scale(1.15)}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
+<script src="maps-key.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin defer></script>
 </head>
 <body>
@@ -897,6 +898,7 @@ renderSettle();
 refreshRate(false);
 
 const GOOGLE_KEY_STORE = 'okinawa-trip-google-maps-key';
+const SHARED_MAPS_KEY = typeof window.OKINAWA_MAPS_KEY === 'string' ? window.OKINAWA_MAPS_KEY.trim() : '';
 function currentPlan() { return days[dayIndex]; }
 
 function createButton(label, action) {
@@ -1183,7 +1185,7 @@ function loadGoogleBase(key) {
     googleBaseMap = undefined;
     layer.hidden = true;
     layer.style.visibility = '';
-    try { localStorage.removeItem(GOOGLE_KEY_STORE); } catch {}
+    if (!SHARED_MAPS_KEY) { try { localStorage.removeItem(GOOGLE_KEY_STORE); } catch {} }
     byId('google-base-forget').hidden = true;
     status.textContent = reason + ' 저장한 키는 지웠어요. 키 설정을 확인하고 페이지를 새로고침해 다시 연결해 주세요.';
     fitMap();
@@ -1382,10 +1384,15 @@ let fitFrame = 0;
 new ResizeObserver(() => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitMap); }).observe(map);
 renderPlan();
 if (window.maplibregl) startVectorBase(); else window.addEventListener('load',startVectorBase);
-try {
-  const savedKey = localStorage.getItem(GOOGLE_KEY_STORE);
-  if (savedKey) { byId('google-base-forget').hidden = false; loadGoogleBase(savedKey); }
-} catch {}
+if (SHARED_MAPS_KEY) {
+  document.querySelector('.basemap-settings').hidden = true;
+  loadGoogleBase(SHARED_MAPS_KEY);
+} else {
+  try {
+    const savedKey = localStorage.getItem(GOOGLE_KEY_STORE);
+    if (savedKey) { byId('google-base-forget').hidden = false; loadGoogleBase(savedKey); }
+  } catch {}
+}
 </script>
 </body>
 </html>
