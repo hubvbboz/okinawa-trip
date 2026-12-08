@@ -1112,9 +1112,11 @@ function fitMap() {
   const bounds = averageBounds(focused.map(place => world(place,0)));
   center = [bounds.x,bounds.y];
   const scale = Math.min(
-    (map.clientWidth - 150) / (bounds.width || 1e-6),
-    (map.clientHeight - 115) / (bounds.height || 1e-6));
-  zoom = Math.min(16,Math.max(9,Math.floor(Math.log2(scale))));
+    (map.clientWidth - 72) / (bounds.width || 1e-6),
+    (map.clientHeight - 72) / (bounds.height || 1e-6));
+  // One step closer than "fit everything": where each place is matters more than seeing every pin at once
+  const closer = mapFocus === 'stop' ? 0 : 1;
+  zoom = Math.min(18,Math.max(9,Math.floor(Math.log2(scale)) + closer));
   drawMap();
 }
 
@@ -1330,7 +1332,7 @@ function drawMap() {
     button.hidden = !markerCoordinates[index];
     return button;
   }));
-  byId('zoom-in').disabled = zoom >= 17;
+  byId('zoom-in').disabled = zoom >= 18;
   byId('zoom-out').disabled = zoom <= 9;
 }
 
@@ -1362,8 +1364,8 @@ byId('google-base-forget').addEventListener('click', () => {
   byId('google-base-forget').hidden = true;
   byId('google-base-status').textContent = '저장한 키를 지웠어요. 새로고침하면 기본 지도로 보여요.';
 });
-byId('zoom-in').addEventListener('click', () => { zoom++; drawMap(); });
-byId('zoom-out').addEventListener('click', () => { zoom--; drawMap(); });
+byId('zoom-in').addEventListener('click', () => { zoom = Math.min(18,zoom + 1); drawMap(); });
+byId('zoom-out').addEventListener('click', () => { zoom = Math.max(9,zoom - 1); drawMap(); });
 byId('schedule-toggle').addEventListener('click', () => setMapView(false));
 byId('google-toggle').addEventListener('click', () => setMapView(true));
 byId('google-place').addEventListener('change', event => {
