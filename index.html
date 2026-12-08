@@ -466,6 +466,8 @@ h2{font-weight:650;letter-spacing:-.02em}
 .seat-letters span{text-align:center;font-size:.75rem;font-weight:600;color:var(--muted)}
 .seat.is-ours{font-size:.75rem}
 .pax-seat{font-weight:600;color:var(--ai)}
+.pax th,.pax td:nth-child(n+2){white-space:nowrap}
+.pax td:nth-child(2),.pax th:nth-child(2){padding-inline:8px}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -611,7 +613,7 @@ h2{font-weight:650;letter-spacing:-.02em}
           </div>
           <h3>탑승객 (여권 영문 이름 · 성 이름)</h3>
           <table class="pax">
-            <thead><tr><th>탑승객</th><th>가는 편 좌석</th><th>오는 편 e티켓</th></tr></thead>
+            <thead><tr><th>탑승객</th><th>좌석<span class="visually-hidden"> (가는 편 TW279)</span></th><th>오는 편 e티켓</th></tr></thead>
             <tbody>
               <tr><td>JANG EUNSUK</td><td><b class="pax-seat">5B</b></td><td>839-5881644014</td></tr>
               <tr><td>KIM JONGOK</td><td><b class="pax-seat">5A</b></td><td>839-5881644015</td></tr>
