@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1b2a5c">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="블란시에라 나하 가이난 1405호 기준 2027년 1월 13~15일 가족여행 일정 지도.">
 <title>오키나와 가족여행 지도</title>
 <meta name="claude:search" content="2027년 1월 나하 2박 3일 가족여행 일정 페이지예요. 날짜별 동선 지도와 번호가 붙은 방문 순서, 구간별 도보·택시 시간과 요금, 항공편과 좌석, 미리 낸 비용을 나누는 정산 시트, 짐 배송과 면세 안내가 있어요. 남색 바탕에 노란 직물 무늬가 들어간 모바일 여행 플래너 형태예요.">
@@ -315,6 +315,75 @@ h2{font-size:1.375rem;line-height:1.25;letter-spacing:-.01em;font-weight:500;col
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important}
 }
+
+/* ── Flat pass: hairlines and plain text instead of fills, pills, shadows ── */
+body{background:#fff}
+header{background:#fff;color:var(--ink);padding:24px 0 16px}
+header::after{display:none}
+header :focus-visible{outline-color:var(--ai-3)}
+.trip-dates{color:var(--ink)}
+.base,.flight-note{color:var(--muted)}
+.stay-voucher{color:var(--ai-2);text-decoration-color:currentColor}
+.flight{border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.ticket{border:1px solid var(--line);border-radius:10px}
+.code{border-radius:8px;background:#fff;border:1px solid var(--line)}
+.code.copied{background:#fff;border-color:var(--ai)}
+.seatmap{background:none;border:0;padding:4px 0}
+.seat{border-radius:6px;border-width:1px}
+.days{margin:0 0 20px;padding:0;gap:0;border-radius:0;box-shadow:none;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.days button{border-radius:0}
+.days button[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.days button[aria-pressed="true"] span{color:var(--muted)}
+.days button[aria-pressed="true"]::after{left:22%;right:22%;width:auto;margin:0;bottom:-1px;height:2px;border-radius:0;background:var(--ink)}
+.card{border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.card-head :is(a,button),.card-head #route-link{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.map-view-controls{background:none;padding:0;gap:16px;border-radius:0;border-bottom:1px solid var(--line-soft)}
+.map-view-controls button{border-radius:0;padding:6px 0;color:var(--muted)}
+.map-view-controls button[aria-pressed="true"]{background:none;box-shadow:none;color:var(--ink);font-weight:500;border-bottom:2px solid var(--ink)}
+.tools button{border-radius:8px;box-shadow:0 1px 3px rgba(20,28,54,.2)}
+.stay-pin{border-radius:6px;border-width:1.5px}
+.pins button{border-width:2px;box-shadow:0 1px 3px rgba(20,28,54,.3)}
+.timeline::before{background:var(--line);width:1px;left:15.5px;opacity:1;border-radius:0}
+.step-no{border:0;box-shadow:none;width:32px;height:32px;background:#fff;color:var(--ink);outline:1px solid var(--line)}
+.timeline button[aria-pressed="true"] .step-no{background:var(--ink);color:#fff;outline-color:var(--ink);transform:none}
+.step-card{border:1px solid var(--line);border-radius:10px}
+.timeline button[aria-pressed="true"] .step-card{border-color:var(--ink);background:#fff;box-shadow:none}
+.timeline button[aria-pressed="true"] .step-time{color:var(--muted)}
+.leg-pill,.leg-pill.car{padding:0;border:0;border-radius:0;background:none;font-weight:500}
+.leg-pill{color:var(--sea)}
+.leg-pill.car{color:var(--ai-2)}
+.detail{border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.detail-meta{color:var(--muted)}
+.detail dl{background:none;border-radius:0;padding:12px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.detail .links{border-top:0;padding-top:0}
+.settle-sum div,.settle-sum .per{background:#fff;border:1px solid var(--line);border-radius:10px}
+.settle-sum .per small{color:var(--muted)}
+.settle-sum .per b{color:var(--ink);font-size:1.25rem}
+.settle-sum input,.rate-bar input,.rate-bar button,.settle-actions button,.settle-actions button.primary{border-width:1px;border-radius:8px}
+.rate-bar button,.settle-actions button,.settle-actions button.primary{background:#fff;color:var(--ink);border-color:var(--line)}
+.sheet-wrap{border-radius:8px}
+.sheet thead th{background:var(--ai-mist);color:var(--ink)}
+.sheet tfoot td,.sheet tfoot .rowno{background:var(--ai-mist);color:var(--ink);border-color:var(--line-soft)}
+.settle-cats{gap:4px 16px}
+.settle-cats span{padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-size:.875rem}
+.delivery p strong{color:var(--ink)}
+.tax-free em{background:none;text-decoration:underline;text-underline-offset:3px}
+.tax-free .callout{background:none;border:0;border-top:1px solid var(--line-soft);border-radius:0;padding:16px 0 0}
+.side{top:80px}
+.detail{scroll-margin-top:80px}
+.detail>*{animation:none}
+@media (hover:hover) and (pointer:fine){
+  .card-head :is(a,button):hover,.card-head #route-link:hover,.settle-actions button:hover,.settle-actions button.primary:hover,.rate-bar button:hover{background:var(--ai-mist)}
+  .days button:not([aria-pressed="true"]):hover{background:var(--ai-mist)}
+}
+@media(max-width:743px){
+  header{padding:20px 0 12px}
+  .days{margin:0 -16px 16px;padding:0 8px;border-top:0}
+  .flight,.ticket{border-radius:10px}
+  .card{border-radius:12px}
+}
+.pins button{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.pins button[aria-pressed="true"]{background:var(--ink);color:#fff;transform:scale(1.15)}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin defer></script>
