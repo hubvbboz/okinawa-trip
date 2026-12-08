@@ -188,7 +188,7 @@ h2{font-size:1.375rem;line-height:1.25;letter-spacing:-.01em;font-weight:500;col
 .leg-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:9999px;border:1.5px solid var(--sea);background:var(--sea-tint);color:var(--sea);font-weight:500;white-space:nowrap}
 .leg-pill.car{background:var(--ai);border-color:var(--ai);color:#fff}
 .leg-tip{flex-basis:100%;color:var(--body)}
-.leg-dir{display:inline-flex;align-items:center;min-height:32px;margin-left:auto;padding:0 2px;color:var(--ai);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.leg-dir{display:inline-flex;align-items:center;min-height:32px;margin:-6px 0;padding:0 2px;color:var(--ai);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
 .fare-note{margin-top:4px;font-size:.8125rem;color:var(--muted);line-height:1.5}
 
 /* Detail */
@@ -1013,7 +1013,7 @@ function legItem(from, to, tip) {
   dir.rel = 'noopener';
   dir.textContent = '길찾기 ↗';
   dir.setAttribute('aria-label',from.name + '에서 ' + to.name + '까지 Google 길찾기');
-  text.append(dir);
+  pill.after(dir);
   if (tip) {
     const note = document.createElement('span');
     note.className = 'leg-tip';
