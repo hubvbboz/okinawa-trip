@@ -1115,7 +1115,8 @@ function fitMap() {
   if (mapFocus !== 'stop') {
     // Zoomed in one step, centre on where most stops are (median), not the middle of the far-flung extremes
     const median = values => { const v = [...values].sort((a,b) => a - b); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
-    center = [median(points.map(p => p[0])),median(points.map(p => p[1]))];
+    const unique = [...new Map(points.map(p => [p[0].toFixed(5) + ',' + p[1].toFixed(5),p])).values()];
+    center = [median(unique.map(p => p[0])),median(unique.map(p => p[1]))];
   }
   const scale = Math.min(
     (map.clientWidth - 72) / (bounds.width || 1e-6),
