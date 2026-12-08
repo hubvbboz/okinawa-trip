@@ -452,7 +452,9 @@ h2{font-weight:650;letter-spacing:-.02em}
 #info-view .delivery{margin-top:12px}
 #booking-view .settle{margin-top:16px}
 #info-view .delivery:first-of-type{margin-top:0}
-@media(max-width:743px){.booking-flights{padding:16px}.views{margin:0 0 12px}}
+.booking-flights h2{margin-bottom:12px}
+.settle-sum b{white-space:nowrap;font-size:clamp(1.0625rem,4.6vw,1.25rem)}
+@media(max-width:743px){.booking-flights{padding:16px}.views{margin:0 0 12px}.booking-flights .flight{padding:12px 10px}.booking-flights .flight-time{font-size:1.0625rem;gap:4px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
 <script src="maps-key.js"></script>
@@ -536,13 +538,13 @@ h2{font-weight:650;letter-spacing:-.02em}
   </div>
   </div>
   <div id="info-view" hidden>
-    <details class="card delivery">
+    <details class="card delivery" open>
       <summary>캐리어 배송과 보관</summary>
       <p><strong>숙소 관리처 통화 확인</strong> 1405호는 무인 숙소예요. 체크인 전 캐리어 대리 수령·보관과 체크아웃 후 객실에 짐을 두고 기사에게 넘기는 방식은 모두 불가해요.</p>
       <p><strong>1/13 도착일</strong> 텐부스 나하 1층 야마토(09:00–19:30)에 직접 맡긴 뒤 15:40쯤 찾아 체크인해요. 공항에서 텐부스로 보내려면 안내받은 14:00 접수 마감, 16:30 이후 수령, 개당 ¥1,000을 공항 카운터에서 확인하세요. 임시 보관 요금은 텐부스에서 확인하고, 자리가 부족하면 마키시역 코인로커도 볼 수 있어요. <a href="https://www.okinawayamato.co.jp/office/173/" target="_blank" rel="noopener">텐부스 영업소</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Makishi+Station+Naha" target="_blank" rel="noopener">마키시역 지도</a></p>
       <p><strong>1/15 귀국일</strong> 10:00 체크아웃 후 짐을 가지고 텐부스로 가요. 남부(수족관·세나가섬)를 돌고 바로 공항으로 가니, 텐부스에서 공항행 배송을 맡기는 게 편해요. 14:00 전 접수, 16:00 이후 공항 국내선 2층 야마토 수령이 가능한지 확인하세요. 안 되면 점보택시를 10:40~16:00 대절해 짐을 싣고 다녀요. <a href="https://www.okinawayamato.co.jp/office/173/" target="_blank" rel="noopener">텐부스 영업소</a> · <a href="https://www.okinawayamato.co.jp/office/2/" target="_blank" rel="noopener">나하공항 2층 카운터</a></p>
     </details>
-    <details class="card delivery tax-free">
+    <details class="card delivery tax-free" open>
       <summary>일본 면세 · 2026년 11월부터 바뀐 방식</summary>
       <p><strong>무엇이 바뀌었나</strong> 2026년 11월 1일 구매분부터 매장에서 바로 세금을 빼 주지 않아요. 일단 소비세(10%, 식품 8%)를 포함한 가격으로 결제하고, 출국할 때 공항에서 세관 확인을 받은 뒤 매장이 등록한 수단으로 세금만큼 돌려줘요. 우리 여행(2027년 1월)은 모두 새 방식이에요.</p>
       <p><strong>기준</strong> 한 매장에서 하루에 세금 빼고 ¥5,000 이상 산 경우 대상이에요. 예전의 일반품·소모품 구분, 소모품 밀봉 포장, 소모품 ¥50만 상한은 없어졌어요. 대신 일본 안에서 먹거나 쓴 과자·화장품 등은 환급받을 수 없어요. 구매일로부터 90일 안에 출국해야 해요.</p>
