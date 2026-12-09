@@ -1103,7 +1103,7 @@ const days = [
        prep:'편의점은 면세가 거의 안 돼요. 근처에 패밀리마트와 로손도 있으니 원하는 것이 없으면 함께 들러 보세요.'}
     ]
   },
-  {date:'1/14 목',label:'차탄 바다',
+  {date:'1/14 목',label:'차탄 바다',charter:true,
     title:'차탄 바다 · 카페 · 몬자야키',note:'9:00 출발 · 지바고 커피·데포아일랜드 · 타코라이스 점심 · 선셋비치·블루씰 · 하논 팬케이크 · 오카시고텐·류보 · 저녁 몬자야키',
     tips:{0:'9:00~17:00 KKday 대절 차량(10인승 하이에이스, 기사가 주차장에서 기다려 줌)으로 가요. 차탄까지 차로 30~40분이에요(58번 국도 정체 기준). 차탄 안에서는 모두 걸어 다녀요.',1:'같은 데포아일랜드 안이라 바닷가 산책로를 따라 걸어가요(약 3분).',2:'아메리칸빌리지 남쪽 해변까지 평지로 걸어가요(약 8분).',3:'해변에서 아메리칸빌리지 쪽으로 다시 걸어 올라가요(약 9분). 할머니가 힘드시면 대절 차량을 불러 태워 가요.',4:'차탄에서 숙소까지 차로 30~40분이에요. 대절 차량이면 그대로 타고 와요.',5:'900m쯤이지만 저녁이라 할머니를 생각해 택시 2대로 가요(걷고 싶은 가족은 국제거리를 따라 걸어도 돼요).',6:'같은 국제거리 끝이라 평지로 200m쯤 걸어요.',7:'류보에서 200m쯤 평지예요(걸어서 3~4분).'},
     stops:[
@@ -1143,7 +1143,7 @@ const days = [
        source:['핫페퍼 · 호로로 예약','https://www.hotpepper.jp/strJ004089240/']}
     ]
   },
-  {date:'1/15 금',label:'드라이브·귀국',
+  {date:'1/15 금',label:'드라이브·귀국',charter:true,
     title:'니라이카나이 다리 · 수족관 · 우미카지테라스, 귀국',note:'10:00 KKday 대절(5시간) · 니라이카나이 다리 드라이브 · DMM 카리유시 수족관 · 세나가섬 · 15:00 공항',
     tips:{0:'호텔에서 다리 위쪽까지 차로 40~45분이에요. 기사님께 터널 쪽 위에서 바다 쪽으로 내려가 달라고 하세요.',1:'다리에서 해안도로를 따라 도요사키까지 차로 35~40분이에요.',2:'수족관에서 세나가섬까지 차로 10분 정도예요.',3:'세나가섬에서 공항까지 차로 10~15분이에요.'},
     stops:[
@@ -1463,11 +1463,11 @@ function legItem(from, to, tip) {
     extra.textContent = '걸어서 1분 이내';
   } else if (road <= 0.8) {
     pill.textContent = '도보 ' + Math.max(2,Math.round(road / 0.05)) + '분';
-    extra.textContent = dist + ' · 도보 추천 (택시면 대당 ' + fare + ')';
+    extra.textContent = dist + (currentPlan().charter ? ' · 도보 추천' : ' · 도보 추천 (택시면 대당 ' + fare + ')');
   } else {
     pill.classList.add('car');
     pill.textContent = '차량 ' + Math.round(road / 25 * 60 + 5) + '분';
-    extra.textContent = dist + ' · 택시 대당 약 ' + fare + ' × 2대';
+    extra.textContent = dist + (currentPlan().charter ? ' · 대절 차량' : ' · 택시 대당 약 ' + fare + ' × 2대');
   }
   text.append(pill,extra);
   const dir = document.createElement('a');
